@@ -24,3 +24,6 @@ pnpm-debug.log*
 
 # astro
 .astro/
+
+# one-off analysis scripts (image measurement, cutout generation)
+.tmp-*.mjs

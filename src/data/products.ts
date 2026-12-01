@@ -5,22 +5,41 @@
 // has real stock behind it. Do not add a price field without Daron's
 // go-ahead, because a published price is a commitment.
 //
-// Photos come from the founder's source library:
+// PHOTOS
+// Source library (founder's OneDrive):
 //   OneDrive\Documents\UAH\Unda A Hundy Images\Product photos
-// They were copied into public/images/products with clean lowercase names.
 //
-// Two source files are near-duplicates of another (the all-black hat and the
-// black-and-white cap were shot twice). The duplicates are kept out of the
-// catalog, and the unique angle of each is chosen below.
+// The originals were flat-lay photos on a seamless near-white backdrop
+// (rgb 247,255,244). The WHITE garments sat only a few units away from that
+// backdrop and were effectively invisible:
+//
+//   white-tee-back    90.1% of pixels within 30 of the backdrop
+//   white-sweatshirt  87.6%
+//   white-tee-front   70.7%
+//   black-tee.jpg     54.7%   <- the readable comparison
+//
+// So every photo was cut out to transparent WebP by flooding the backdrop
+// inward from the image border (tolerance 18), which stops at the garment
+// edge instead of deleting the shirt. The cutout sits on a mid-grey well so
+// both the white and the black pieces read clearly.
+//
+// FRONT AND BACK
+// The tees were shot twice - once from the front, once from the back - and
+// they are the SAME t-shirt. They are one product with two views, not two
+// products. That is why a tee card shows two images side by side.
+
+export interface ProductView {
+  /** 'Front' or 'Back' */
+  label: string;
+  image: string;
+  alt: string;
+}
 
 export interface Product {
   name: string;
   category: 'Hats' | 'Tees' | 'Polos' | 'Sweatshirts';
   blurb: string;
-  image: string;
-  alt: string;
-  /** Optional: mark a piece that shows the graphic detail rather than the whole garment. */
-  detail?: boolean;
+  views: ProductView[];
 }
 
 export const products: Product[] = [
@@ -28,73 +47,107 @@ export const products: Product[] = [
     name: 'All Black Hat',
     category: 'Hats',
     blurb: 'The one you reach for before the first tee.',
-    image: '/images/products/all-black-hat.jpg',
-    alt: 'Unda A Hundy all black fitted cap',
+    views: [
+      {
+        label: 'Front',
+        image: '/images/products/all-black-hat.webp',
+        alt: 'Unda A Hundy all black fitted cap',
+      },
+    ],
   },
   {
     name: 'Black & White Cap',
     category: 'Hats',
     blurb: 'Clean contrast. Same quiet confidence.',
-    image: '/images/products/black-white-cap.jpg',
-    alt: 'Unda A Hundy black and white panel cap',
-  },
-  {
-    name: 'Black Polo',
-    category: 'Polos',
-    blurb: 'For the range, the course, and the drive home.',
-    image: '/images/products/black-polo.jpg',
-    alt: 'Unda A Hundy black polo shirt',
-  },
-  {
-    name: 'Grey Polo',
-    category: 'Polos',
-    blurb: 'Same cut. Lighter weight. Built for a warm day.',
-    image: '/images/products/grey-polo.jpg',
-    alt: 'Unda A Hundy grey polo shirt',
+    views: [
+      {
+        label: 'Front',
+        image: '/images/products/black-white-cap.webp',
+        alt: 'Unda A Hundy black and white panel cap',
+      },
+    ],
   },
   {
     name: 'Black Tee',
     category: 'Tees',
     blurb: 'Built for the walk from the car to the first shot.',
-    image: '/images/products/black-tee.jpg',
-    alt: 'Unda A Hundy black tee, front',
+    views: [
+      {
+        label: 'Front',
+        image: '/images/products/black-tee.webp',
+        alt: 'Unda A Hundy black tee, front view',
+      },
+      {
+        label: 'Back',
+        image: '/images/products/black-tee-back.webp',
+        alt: 'Unda A Hundy black tee, back view with the graphic across the shoulders',
+      },
+    ],
   },
   {
     name: 'White Tee',
     category: 'Tees',
     blurb: 'Clean white. Clean mark. Nothing extra.',
-    image: '/images/products/white-tee-front.jpg',
-    alt: 'Unda A Hundy white tee, front',
+    views: [
+      {
+        label: 'Front',
+        image: '/images/products/white-tee-front.webp',
+        alt: 'Unda A Hundy white tee, front view with the chest logo',
+      },
+      {
+        label: 'Back',
+        image: '/images/products/white-tee-back.webp',
+        alt: 'Unda A Hundy white tee, back view with the graphic across the shoulders',
+      },
+    ],
   },
   {
-    name: 'Black Tee - Back',
-    category: 'Tees',
-    blurb: 'The back graphic is the whole point.',
-    image: '/images/products/black-tee-back.jpg',
-    alt: 'Unda A Hundy black tee, back graphic',
-    detail: true,
+    name: 'Black Polo',
+    category: 'Polos',
+    blurb: 'For the range, the course, and the drive home.',
+    views: [
+      {
+        label: 'Front',
+        image: '/images/products/black-polo.webp',
+        alt: 'Unda A Hundy black polo shirt',
+      },
+    ],
   },
   {
-    name: 'White Tee - Back',
-    category: 'Tees',
-    blurb: 'Still Chasin\' 99 across the shoulders.',
-    image: '/images/products/white-tee-back.jpg',
-    alt: 'Unda A Hundy white tee, back graphic',
-    detail: true,
+    name: 'Grey Polo',
+    category: 'Polos',
+    blurb: 'Same cut. Lighter weight. Built for a warm day.',
+    views: [
+      {
+        label: 'Front',
+        image: '/images/products/grey-polo.webp',
+        alt: 'Unda A Hundy grey polo shirt',
+      },
+    ],
   },
   {
     name: 'Black Sweatshirt',
     category: 'Sweatshirts',
     blurb: 'For the 7 AM cold that nobody else shows up for.',
-    image: '/images/products/black-sweatshirt.jpg',
-    alt: 'Unda A Hundy black sweatshirt',
+    views: [
+      {
+        label: 'Front',
+        image: '/images/products/black-sweatshirt.webp',
+        alt: 'Unda A Hundy black sweatshirt',
+      },
+    ],
   },
   {
     name: 'White Sweatshirt',
     category: 'Sweatshirts',
     blurb: 'Heavyweight. Off-white. Built to last the season.',
-    image: '/images/products/white-sweatshirt.jpg',
-    alt: 'Unda A Hundy white sweatshirt',
+    views: [
+      {
+        label: 'Front',
+        image: '/images/products/white-sweatshirt.webp',
+        alt: 'Unda A Hundy white sweatshirt',
+      },
+    ],
   },
 ];
 
@@ -103,7 +156,7 @@ export const products: Product[] = [
  * photo, so it is shown on its own rather than inside the product grid.
  */
 export const logoPlacement = {
-  image: '/images/products/u99-logo-chest.png',
+  image: '/images/products/u99-logo-chest.webp',
   alt: 'U/99 logo placement on the left chest',
   caption: 'The U/99 mark, left chest.',
 };

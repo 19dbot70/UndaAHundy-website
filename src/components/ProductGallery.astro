@@ -7,8 +7,22 @@ import { products, logoPlacement } from '../data/products';
 // no sizes, no stock counts, and no cart. Every tile carries a "Coming
 // Soon" status so the page cannot be mistaken for a live storefront.
 //
-// The data lives in src/data/products.ts so the same list can feed the
-// homepage teaser later without duplicating it.
+// The photos are transparent WebP cutouts (see src/data/products.ts for why
+// the originals were cut). They sit on a mid-grey well so the white and the
+// black garments both read clearly.
+//
+// A tee has TWO views of the SAME garment, so its card shows both images
+// side by side with Front / Back labels rather than splitting it into two
+// separate products.
+//
+// The pair flag is precomputed here rather than written as `p.views.length > 1`
+// in the template: a bare `>` inside a template expression breaks Astro's
+// parser (it fails the build with "Expected \">\" but found \"class\"").
+//
+// The data lives in src/data/products.ts so the homepage teaser can reuse it.
+// ---
+
+const catalog = products.map((p) => ({ ...p, isPair: p.views.length > 1 }));
 ---
 
 <section class="product-gallery" id="the-drop">
@@ -20,18 +34,22 @@ import { products, logoPlacement } from '../data/products';
     </p>
 
     <ul class="product-grid" role="list">
-      {products.map((p) => (
+      {catalog.map((p) => (
         <li class="product-card">
-          <div class="product-card__media">
-            <img
-              src={p.image}
-              alt={p.alt}
-              loading="lazy"
-              decoding="async"
-              width="982"
-              height="1276"
-            />
-            {p.detail && <span class="product-card__tag">Back</span>}
+          <div class:list={['product-card__media', p.isPair && 'product-card__media--pair']}>
+            {p.views.map((v) => (
+              <figure class="product-shot">
+                <img
+                  src={v.image}
+                  alt={v.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width="982"
+                  height="1276"
+                />
+                {p.isPair && <figcaption>{v.label}</figcaption>}
+              </figure>
+            ))}
           </div>
           <div class="product-card__body">
             <span class="product-card__category">{p.category}</span>
