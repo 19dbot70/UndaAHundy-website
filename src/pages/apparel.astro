@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WhereIAmToday from '../components/WhereIAmToday.astro';
+import ProductGallery from '../components/ProductGallery.astro';
 // Apparel — core commerce page (IA v1: /apparel/ = collections + products).
 // Copy source: ../../copy-draft-pages-v1.md section 3.
 // No products are live yet, so collections render as Coming Soon. There are no
@@ -73,6 +74,8 @@ const wearIt = ['On the course', 'At the driving range', 'In the clubhouse', 'Ar
       </p>
     </div>
   </section>
+
+  <ProductGallery />
 
   <WhereIAmToday />
 

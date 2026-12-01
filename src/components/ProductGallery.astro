@@ -1,0 +1,63 @@
+---
+import { products, logoPlacement } from '../data/products';
+
+// Product gallery for the Phase 1 drop.
+//
+// This is DISPLAY-ONLY. Nothing here is purchasable: there are no prices,
+// no sizes, no stock counts, and no cart. Every tile carries a "Coming
+// Soon" status so the page cannot be mistaken for a live storefront.
+//
+// The data lives in src/data/products.ts so the same list can feed the
+// homepage teaser later without duplicating it.
+---
+
+<section class="product-gallery" id="the-drop">
+  <div class="container">
+    <h2 class="product-gallery__title">The First Drop</h2>
+    <p class="product-gallery__sub">
+      Hats, tees, polos, and sweatshirts. Everything in the Break 100 Club
+      opening run.
+    </p>
+
+    <ul class="product-grid" role="list">
+      {products.map((p) => (
+        <li class="product-card">
+          <div class="product-card__media">
+            <img
+              src={p.image}
+              alt={p.alt}
+              loading="lazy"
+              decoding="async"
+              width="982"
+              height="1276"
+            />
+            {p.detail && <span class="product-card__tag">Back</span>}
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">{p.category}</span>
+            <h3 class="product-card__name">{p.name}</h3>
+            <p class="product-card__blurb">{p.blurb}</p>
+            <span class="card-status">Coming Soon</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <figure class="product-detail">
+      <img
+        src={logoPlacement.image}
+        alt={logoPlacement.alt}
+        loading="lazy"
+        decoding="async"
+        width="832"
+        height="1248"
+      />
+      <figcaption>{logoPlacement.caption}</figcaption>
+    </figure>
+
+    <p class="product-gallery__note">
+      Sizes, pricing, and launch dates land with the drop. Get on the list and
+      you'll hear first.
+    </p>
+  </div>
+</section>
