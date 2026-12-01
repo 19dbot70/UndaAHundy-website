@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { products } from '../data/products';
+
+// STYLE OPTIONS - a scratch page for Daron to choose a gallery treatment.
+// Not linked from the site nav. Delete this page once a direction is chosen.
+
+const lifestyle = [
+  { file: '/images/products/lifestyle/tee-front.webp', label: 'Tee, front' },
+  { file: '/images/products/lifestyle/tee-back.webp', label: 'Tee, back graphic' },
+  { file: '/images/products/lifestyle/tee-worn.webp', label: 'Worn' },
+  { file: '/images/products/lifestyle/black-cap-man.webp', label: 'Black cap' },
+  { file: '/images/products/lifestyle/black-cap-shot.webp', label: 'Black cap, lifestyle' },
+  { file: '/images/products/lifestyle/bw-cap-woman.webp', label: 'Black & white cap' },
+  { file: '/images/products/lifestyle/hoodie-man.webp', label: 'Hoodie' },
+  { file: '/images/products/lifestyle/daron-golf.webp', label: 'Daron on the course' },
+];
+
+const tees = products.filter((p) => p.category === 'Tees');
+const hats = products.filter((p) => p.category === 'Hats');
+---
+
+<BaseLayout
+  title="Style options - Unda A Hundy"
+  description="Four gallery treatments for the first drop. Scratch page."
+>
+<div class="opt-wrap">
+  <div class="container">
+    <div class="opt-head">
+      <h1>Pick the direction</h1>
+      <p>Same products, four different treatments. Say the letter and I'll build it out properly.</p>
+    </div>
+  </div>
+
+  <!-- ============ A: dark card grid ============ -->
+  <section class="opt-section" id="opt-a">
+    <div class="container">
+      <span class="opt-label">Option A</span>
+      <h2>Dark cards</h2>
+      <p class="opt-desc">Cutout on a black card. The white pieces pop hardest here, and it matches the header bar.</p>
+      <div class="opt-grid-a">
+        {products.slice(0, 6).map((p) => (
+          <figure class="oa">
+            <div class="oa__media">
+              {p.views.map((v) => (
+                <img src={v.image} alt={v.alt} loading="lazy" width="982" height="1276" />
+              ))}
+            </div>
+            <figcaption>
+              <span class="oa__cat">{p.category}</span>
+              <strong class="oa__name">{p.name}</strong>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ B: editorial rows ============ -->
+  <section class="opt-section" id="opt-b">
+    <div class="container">
+      <span class="opt-label">Option B</span>
+      <h2>Editorial rows</h2>
+      <p class="opt-desc">One product per row, big image, alternating sides. Feels like a lookbook rather than a shop.</p>
+      <div class="opt-rows">
+        {products.slice(0, 4).map((p, i) => (
+          <div class="orow">
+            <div class="orow__media">
+              {p.views.map((v) => (
+                <img src={v.image} alt={v.alt} loading="lazy" width="982" height="1276" />
+              ))}
+            </div>
+            <div class="orow__copy">
+              <span class="opt-label">{p.category}</span>
+              <h3>{p.name}</h3>
+              <p>{p.blurb}</p>
+              <span class="card-status">Coming Soon</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ C: lifestyle mockups ============ -->
+  <section class="opt-section" id="opt-c">
+    <div class="container">
+      <span class="opt-label">Option C</span>
+      <h2>Lifestyle mockups</h2>
+      <p class="opt-desc">Real people wearing the pieces. Uses the mockup set in your library instead of flat lays.</p>
+      <div class="opt-grid-c">
+        {lifestyle.map((l) => (
+          <figure class="oc">
+            <img src={l.file} alt={l.label} loading="lazy" width="832" height="1248" />
+            <figcaption>{l.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ D: minimal, no frame ============ -->
+  <section class="opt-section" id="opt-d">
+    <div class="container">
+      <span class="opt-label">Option D</span>
+      <h2>Minimal, no frame</h2>
+      <p class="opt-desc">Cutouts float on the page with just a caption. Least chrome, most white space.</p>
+      <div class="opt-grid-d">
+        {[...hats, ...tees].map((p) => (
+          <figure class="od">
+            <img src={p.views[0].image} alt={p.views[0].alt} loading="lazy" width="982" height="1276" />
+            <figcaption>
+              <strong>{p.name}</strong>
+              <span>{p.category}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</div>
+
+<style is:global>
+  /* A */
+  .opt-grid-a { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+  .oa { margin: 0; background: #0B0B0B; border-radius: 8px; overflow: hidden; border: 1px solid #1E1E1E; }
+  .oa__media { padding: 22px; display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .oa__media img { width: 100%; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.55)); }
+  .oa figcaption { padding: 0 22px 20px; }
+  .oa__cat { display: block; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: #8A8A8A; }
+  .oa__name { display: block; color: #fff; font-family: var(--uah-font-display); font-size: 1.05rem; letter-spacing: 0.03em; margin-top: 3px; }
+
+  /* B */
+  .opt-rows { display: grid; gap: 44px; }
+  .orow { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: #FAFAFA; border: 1px solid #E5E5E5; border-radius: 8px; padding: 32px; }
+  .orow:nth-child(even) .orow__media { order: 2; }
+  .orow__media { background: #EDEDED; border-radius: 6px; padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .orow__media img { width: 100%; filter: drop-shadow(0 4px 9px rgba(0,0,0,0.22)); }
+  .orow__copy h3 { font-size: 1.7rem; margin-bottom: 8px; }
+  .orow__copy p { color: #4A4A4A; margin-bottom: 16px; }
+
+  /* C */
+  .opt-grid-c { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+  .oc { margin: 0; }
+  .oc img { width: 100%; border-radius: 6px; background: #F0F0F0; }
+  .oc figcaption { margin-top: 8px; font-size: 0.78rem; color: var(--uah-gray-500); text-align: center; }
+
+  /* D */
+  .opt-grid-d { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 34px 20px; }
+  .od { margin: 0; text-align: center; }
+  .od img { width: 100%; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.16)); }
+  .od figcaption { margin-top: 12px; display: grid; gap: 2px; }
+  .od figcaption strong { font-family: var(--uah-font-display); font-size: 0.95rem; letter-spacing: 0.03em; color: var(--uah-black); }
+  .od figcaption span { font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--uah-gray-500); }
+
+  @media (max-width: 760px) {
+    .orow { grid-template-columns: 1fr; gap: 24px; }
+    .orow:nth-child(even) .orow__media { order: 0; }
+  }
+</style>
