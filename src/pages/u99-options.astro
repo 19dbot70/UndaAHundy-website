@@ -45,6 +45,12 @@ const base = '/images/products/lifestyle/preview';
       the black tee — actual thread on black fabric — instead of the flat vector artwork.
       That is why they read more like real embroidery.
     </p>
+    <p class="pv-note">
+      <strong>Heads up:</strong> these are the hand-composited experiments, and
+      none of them shipped. The live images now use the original Shopify
+      mockups, which already carried the correct mark on them. See the live
+      versions at the bottom of this page.
+    </p>
   </div>
 
   <figure class="pv-zoom">
@@ -69,11 +75,14 @@ const base = '/images/products/lifestyle/preview';
 
   <section class="pv-block">
     <h2>Currently on staging</h2>
-    <p class="pv-block__note">The version already shipped, for reference.</p>
+    <p class="pv-block__note">
+      The version already shipped, for reference. These are the original Shopify
+      mockups, re-cropped to the gallery's portrait size.
+    </p>
     <div class="pv-grid">
       {items.map((it) => (
         <figure class="pv-item">
-          <img src={`${base}/${it.slug}--before.webp`} alt={`${it.label} — current staging`} width="416" height="624" loading="lazy" />
+          <img src={`/images/products/lifestyle/${it.slug}.webp`} alt={`${it.label} — current staging`} width="416" height="624" loading="lazy" />
           <figcaption>{it.label}</figcaption>
         </figure>
       ))}
