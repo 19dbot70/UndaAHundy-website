@@ -2,9 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const variants = [
-  { id: 'v1-artwork', name: 'A — artwork ratio', note: 'The “99” sized to the artwork file’s own proportions (0.70 of the U width).' },
-  { id: 'v2-reference', name: 'B — measured from the real hat', note: 'Sized from the known-good embroidery in daron-golf.webp (0.78 of the U width). Closest to a real cap.' },
-  { id: 'v3-wide', name: 'C — wide', note: 'Wider still (1.00 of the U width), so the “99” spans the full width of the U.' },
+  {
+    id: 'v2-reference',
+    name: 'B — flat artwork, cap ratio',
+    note: 'The “99” rebuilt from the flat artwork file, sized to 0.78 of the U width (measured from the real cap in daron-golf.webp).',
+  },
+  {
+    id: 't1-tee-real',
+    name: 'C — real thread, tee size',
+    note: 'The “99” taken from your actual rendered lockup on the black tee (product photo 88), which is real thread on black fabric. Sized to 0.65 of the U width.',
+  },
+  {
+    id: 't2-cap-real',
+    name: 'D — real thread, cap size',
+    note: 'The same real thread, widened to 0.78 of the U width so it matches how the cap in daron-golf.webp sits.',
+  },
 ];
 
 const items = [
@@ -18,25 +30,26 @@ const base = '/images/products/lifestyle/preview';
 
 <BaseLayout
   title="U99 lockup options - Unda A Hundy"
-  description="Three size treatments for the U99 mark on the cap mockups. Scratch page."
+  description="Size and thread treatments for the U99 mark on the cap mockups. Scratch page."
 >
 <div class="container">
   <div class="pv-head">
-    <h1>Pick the “99” size</h1>
+    <h1>Pick the “99” treatment</h1>
     <p>
-      Three treatments of the real U99 lockup, each rebuilt from the white artwork
-      (<code>03 - unda-a-hundy-true-transparent.png</code>) as thread, with the old
-      mark and the old wide wordmark band removed.
+      All of these carry the real U99 lockup with the old mark and the old wide
+      wordmark band removed. They differ in where the “99” comes from and how wide
+      it sits.
     </p>
     <p class="pv-note">
-      The previous shipped version used the black artwork file and the artwork’s own
-      proportions. These three differ only in how wide and tall the “99” is.
+      <strong>C</strong> and <strong>D</strong> are cut from your own rendered lockup on
+      the black tee — actual thread on black fabric — instead of the flat vector artwork.
+      That is why they read more like real embroidery.
     </p>
   </div>
 
   <figure class="pv-zoom">
-    <img src={`${base}/variants-zoom.png`} alt="Magnified before and after crops" width="560" height="2416" loading="eager" />
-    <figcaption>Red = the version currently on staging &nbsp;&middot;&nbsp; Green = the three options, each magnified 10&times;</figcaption>
+    <img src={`${base}/variants-zoom.png`} alt="Magnified before and after crops" width="660" height="2856" loading="eager" />
+    <figcaption>Magnified 10&times; &nbsp;&middot;&nbsp; red = currently on staging</figcaption>
   </figure>
 
   {variants.map((v) => (
@@ -72,10 +85,10 @@ const base = '/images/products/lifestyle/preview';
   .pv-head { max-width: 720px; margin: 48px 0 26px; }
   .pv-head h1 { font-size: 2rem; margin-bottom: 12px; }
   .pv-head p { color: #4A4A4A; line-height: 1.6; margin-bottom: 10px; }
-  .pv-note { font-size: 0.88rem; }
-  .pv-head code { font-size: 0.85em; background: #F0F0F0; padding: 2px 6px; border-radius: 4px; }
+  .pv-note { font-size: 0.9rem; }
+  .pv-note strong { color: var(--uah-black); }
 
-  .pv-zoom { margin: 0 0 48px; max-width: 560px; }
+  .pv-zoom { margin: 0 0 48px; max-width: 660px; }
   .pv-zoom img { width: 100%; height: auto; display: block; border-radius: 8px; background: #121212; }
   .pv-zoom figcaption { margin-top: 10px; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; }
 
