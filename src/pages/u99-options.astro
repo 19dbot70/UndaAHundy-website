@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const variants = [
+  { id: 'v1-artwork', name: 'A — artwork ratio', note: 'The “99” sized to the artwork file’s own proportions (0.70 of the U width).' },
+  { id: 'v2-reference', name: 'B — measured from the real hat', note: 'Sized from the known-good embroidery in daron-golf.webp (0.78 of the U width). Closest to a real cap.' },
+  { id: 'v3-wide', name: 'C — wide', note: 'Wider still (1.00 of the U width), so the “99” spans the full width of the U.' },
+];
+
+const items = [
+  { label: 'Black cap (man)', slug: 'black-cap-man' },
+  { label: 'Black cap (lifestyle shot)', slug: 'black-cap-shot' },
+  { label: 'Black & white cap (woman)', slug: 'bw-cap-woman' },
+];
+
+const base = '/images/products/lifestyle/preview';
+---
+
+<BaseLayout
+  title="U99 lockup options - Unda A Hundy"
+  description="Three size treatments for the U99 mark on the cap mockups. Scratch page."
+>
+<div class="container">
+  <div class="pv-head">
+    <h1>Pick the “99” size</h1>
+    <p>
+      Three treatments of the real U99 lockup, each rebuilt from the white artwork
+      (<code>03 - unda-a-hundy-true-transparent.png</code>) as thread, with the old
+      mark and the old wide wordmark band removed.
+    </p>
+    <p class="pv-note">
+      The previous shipped version used the black artwork file and the artwork’s own
+      proportions. These three differ only in how wide and tall the “99” is.
+    </p>
+  </div>
+
+  <figure class="pv-zoom">
+    <img src={`${base}/variants-zoom.png`} alt="Magnified before and after crops" width="560" height="2416" loading="eager" />
+    <figcaption>Red = the version currently on staging &nbsp;&middot;&nbsp; Green = the three options, each magnified 10&times;</figcaption>
+  </figure>
+
+  {variants.map((v) => (
+    <section class="pv-block">
+      <h2>{v.name}</h2>
+      <p class="pv-block__note">{v.note}</p>
+      <div class="pv-grid">
+        {items.map((it) => (
+          <figure class="pv-item">
+            <img src={`${base}/${it.slug}--${v.id}.webp`} alt={`${it.label} — ${v.name}`} width="416" height="624" loading="lazy" />
+            <figcaption>{it.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="pv-block">
+    <h2>Currently on staging</h2>
+    <p class="pv-block__note">The version already shipped, for reference.</p>
+    <div class="pv-grid">
+      {items.map((it) => (
+        <figure class="pv-item">
+          <img src={`${base}/${it.slug}--before.webp`} alt={`${it.label} — current staging`} width="416" height="624" loading="lazy" />
+          <figcaption>{it.label}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+</div>
+
+<style>
+  .pv-head { max-width: 720px; margin: 48px 0 26px; }
+  .pv-head h1 { font-size: 2rem; margin-bottom: 12px; }
+  .pv-head p { color: #4A4A4A; line-height: 1.6; margin-bottom: 10px; }
+  .pv-note { font-size: 0.88rem; }
+  .pv-head code { font-size: 0.85em; background: #F0F0F0; padding: 2px 6px; border-radius: 4px; }
+
+  .pv-zoom { margin: 0 0 48px; max-width: 560px; }
+  .pv-zoom img { width: 100%; height: auto; display: block; border-radius: 8px; background: #121212; }
+  .pv-zoom figcaption { margin-top: 10px; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; }
+
+  .pv-block { margin-bottom: 52px; }
+  .pv-block h2 { font-size: 1.35rem; margin-bottom: 6px; }
+  .pv-block__note { color: #6A6A6A; font-size: 0.9rem; margin-bottom: 18px; }
+
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+  .pv-item { margin: 0; }
+  .pv-item img { width: 100%; height: auto; display: block; border-radius: 6px; background: #F0F0F0; }
+  .pv-item figcaption { margin-top: 8px; font-size: 0.8rem; color: var(--uah-gray-500); text-align: center; }
+</style>
