@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const panels = [
+  {
+    label: 'Black cap (man)',
+    file: '/images/products/lifestyle/black-cap-man.webp',
+    note: 'Old mark sat under the U. Now the real U99 lockup.',
+  },
+  {
+    label: 'Black cap (lifestyle shot)',
+    file: '/images/products/lifestyle/black-cap-shot.webp',
+    note: 'Old mark read like a "96". Now the real U99 lockup.',
+  },
+  {
+    label: 'Black & white cap (woman)',
+    file: '/images/products/lifestyle/bw-cap-woman.webp',
+    note: 'Old mark plus a wide wordmark band under it. Both replaced by the real U99 lockup.',
+  },
+];
+---
+
+<BaseLayout
+  title="Option C proof - Unda A Hundy"
+  description="Before and after proof of the U99 hat lockup. Scratch page."
+>
+<div class="container">
+  <div class="pf-head">
+    <h1>Option C &mdash; the real U99 lockup</h1>
+    <p>
+      Three lifestyle cap photos now carry the actual UAH lockup from
+      <code>73 - IMG_8423.PNG</code> &mdash; a white <strong>U</strong> with
+      <strong>99</strong> beneath it. The old wordmark was removed.
+    </p>
+    <p class="pf-note">
+      The embroidery is roughly 25&times;30 pixels in an 832&times;1248 photo, so
+      on the gallery grid it renders about 6 pixels wide. That is why it reads as
+      &ldquo;the same&rdquo; at a glance. Below, each mark is magnified 10&times;
+      with no smoothing.
+    </p>
+  </div>
+
+  <figure class="pf-sheet">
+    <img
+      src="/images/products/lifestyle/proof/option-c-proof.png"
+      alt="Before and after magnified crops of the three cap photos"
+      width="1824"
+      height="928"
+      loading="eager"
+    />
+    <figcaption>RED = before &nbsp;&middot;&nbsp; GREEN = after</figcaption>
+  </figure>
+
+  <div class="pf-grid">
+    {panels.map((p) => (
+      <figure class="pf-item">
+        <div class="pf-item__media">
+          <img src={p.file} alt={p.label} width="832" height="1248" loading="lazy" />
+        </div>
+        <figcaption>
+          <strong>{p.label}</strong>
+          <span>{p.note}</span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+
+<style>
+  .pf-head { max-width: 720px; margin: 48px 0 28px; }
+  .pf-head h1 { font-size: 2rem; margin-bottom: 12px; }
+  .pf-head p { color: #4A4A4A; line-height: 1.6; margin-bottom: 10px; }
+  .pf-note { font-size: 0.88rem; }
+  .pf-head code { font-size: 0.85em; background: #F0F0F0; padding: 2px 6px; border-radius: 4px; }
+
+  .pf-sheet { margin: 0 0 44px; }
+  .pf-sheet img { width: 100%; height: auto; display: block; border-radius: 8px; background: #121212; }
+  .pf-sheet figcaption { margin-top: 10px; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8A8A8A; }
+
+  .pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; padding-bottom: 64px; }
+  .pf-item { margin: 0; }
+  .pf-item__media { background: #F0F0F0; border-radius: 8px; overflow: hidden; }
+  .pf-item__media img { width: 100%; height: auto; display: block; }
+  .pf-item figcaption { margin-top: 10px; display: grid; gap: 4px; }
+  .pf-item strong { font-size: 0.95rem; }
+  .pf-item span { font-size: 0.82rem; color: #6A6A6A; line-height: 1.5; }
+</style>
