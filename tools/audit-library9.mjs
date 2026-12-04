@@ -134,7 +134,17 @@ async function loadImage(file) {
     const s = Math.max(r, g, b) - Math.min(r, g, b);
     mask[i] = (L >= 140 && s <= 45) ? 1 : 0;
     soft[i] = (L >= 95 && s <= 60) ? 1 : 0;
-    dim[i] = (L >= 120 && s <= 60) ? 1 : 0;
+    // THE DIM MASK RELAXES LUMINANCE ONLY. It keeps the hard mask's
+    // neutrality requirement (sat <= 45) on purpose.
+    //
+    // The mark is WHITE EMBROIDERY, so it is neutral. An earlier version
+    // of this tier allowed sat <= 60 and that let a warm amber gradient
+    // through: signature-hat-a's "bar" at y=359 measured L=121-129 with
+    // sat=48-55, and the tier built a lockup out of a gold-tinted
+    // highlight, flipping the file to REJECT on a fake gold logo.
+    // Measured side by side, the real mark (mock-65's bar at y=292) is
+    // L=127-157 with sat=13-25 - bright AND neutral.
+    dim[i] = (L >= 120 && s <= 45) ? 1 : 0;
   }
   return { data, w, h, c, mask, soft, dim };
 }
