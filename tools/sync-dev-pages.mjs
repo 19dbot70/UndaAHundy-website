@@ -47,7 +47,20 @@ const DEV_ASSETS = path.join(SITE, 'dev/assets');
 const mode = process.argv[2] || '--status';
 
 // The dev pages, always in git under dev/pages/.
-const DEV_PAGES_LIST = ['style-options.astro', 'u99-options.astro', 'option-c-proof.astro', 'mockups.astro'];
+//
+// LOCAL_ONLY pages are not copied into ANY build, including staging. They
+// depend on assets that are generated locally from the OneDrive library and
+// are gitignored, so they can never work on a remote deploy - the page
+// would render with broken images.
+//
+// The other dev pages DO work on staging because their assets live in
+// dev/assets/ and are committed.
+//
+// LOCAL_ONLY_PAGES are still committed in dev/pages/ so the source of truth
+// is in git, and they are still copied into src/pages/ for a LOCAL build so
+// the dev server can serve them.
+const DEV_PAGES_LIST = ['style-options.astro', 'u99-options.astro', 'option-c-proof.astro'];
+const LOCAL_ONLY_PAGES = ['mockups.astro'];
 
 // Each entry is [source dir under dev/assets, destination relative to public/].
 //
@@ -69,9 +82,12 @@ function isProduction() {
   return (process.env.NETLIFY_CONTEXT || '') === 'production';
 }
 
-function copyPages(destDir) {
+function copyPages(destDir, includeLocalOnly) {
   const copied = [];
-  for (const f of DEV_PAGES_LIST) {
+  const list = includeLocalOnly
+    ? [...DEV_PAGES_LIST, ...LOCAL_ONLY_PAGES]
+    : DEV_PAGES_LIST;
+  for (const f of list) {
     const src = path.join(DEV_PAGES, f);
     if (!fs.existsSync(src)) continue;
     let body = fs.readFileSync(src, 'utf8');
@@ -84,7 +100,7 @@ function copyPages(destDir) {
 
 function removePages() {
   const removed = [];
-  for (const f of DEV_PAGES_LIST) {
+  for (const f of [...DEV_PAGES_LIST, ...LOCAL_ONLY_PAGES]) {
     const p = path.join(SRC_PAGES, f);
     if (fs.existsSync(p)) { fs.unlinkSync(p); removed.push(f); }
   }
@@ -122,8 +138,10 @@ if (mode === '--status') {
   console.log('build is        : ' + (isProduction() ? 'PRODUCTION' : 'dev / staging'));
   console.log('');
   console.log('dev pages present in src/pages:');
-  for (const f of DEV_PAGES_LIST) {
-    console.log('   ' + f.padEnd(26) + (fs.existsSync(path.join(SRC_PAGES, f)) ? 'PRESENT' : 'absent'));
+  for (const f of [...DEV_PAGES_LIST, ...LOCAL_ONLY_PAGES]) {
+    const local = LOCAL_ONLY_PAGES.includes(f);
+    console.log('   ' + f.padEnd(26) + (fs.existsSync(path.join(SRC_PAGES, f)) ? 'PRESENT' : 'absent')
+      + (local ? '   (local-only: never copied into a build)' : ''));
   }
   console.log('');
   console.log('dev assets present in public/:');
@@ -139,18 +157,32 @@ if (mode === '--status') {
     console.log('  pages removed : ' + (rp.length ? rp.join(', ') : 'none were present'));
     console.log('  assets removed: ' + (ra.length ? ra.join(', ') : 'none were present'));
   } else {
-    const cp = copyPages(SRC_PAGES);
+    // Clean slate first, so a local-only page left over from a previous
+    // local run cannot leak into a staging build.
+    const rp = removePages();
+    const cp = copyPages(SRC_PAGES, false);
     const ca = copyAssets();
-    console.log('DEV build - dev pages and assets are IN the build path.');
+    console.log('DEV/STAGING build - shared dev pages are IN the build path.');
+    console.log('  stale removed : ' + (rp.length ? rp.join(', ') : 'none'));
     console.log('  pages copied  : ' + (cp.length ? cp.join(', ') : 'none'));
     console.log('  assets copied : ' + (ca.length ? ca.join(', ') : 'none'));
+    console.log('  local-only    : ' + LOCAL_ONLY_PAGES.join(', ') + ' (excluded from any build)');
   }
+} else if (mode === '--local') {
+  // Prepare for the LOCAL dev server: everything, including local-only.
+  const rp = removePages();
+  const cp = copyPages(SRC_PAGES, true);
+  const ca = copyAssets();
+  console.log('LOCAL dev server - all dev pages are IN the build path.');
+  console.log('  stale removed : ' + (rp.length ? rp.join(', ') : 'none'));
+  console.log('  pages copied  : ' + cp.join(', '));
+  console.log('  assets copied : ' + (ca.length ? ca.join(', ') : 'none'));
 } else if (mode === '--clean') {
   const rp = removePages();
   const ra = removeAssets();
   console.log('cleaned dev pages  : ' + (rp.length ? rp.join(', ') : 'nothing to remove'));
   console.log('cleaned dev assets : ' + (ra.length ? ra.join(', ') : 'nothing to remove'));
 } else {
-  console.error('unknown mode: ' + mode + ' (use --prepare, --clean, or --status)');
+  console.error('unknown mode: ' + mode + ' (use --prepare, --local, --clean, or --status)');
   process.exit(1);
 }
