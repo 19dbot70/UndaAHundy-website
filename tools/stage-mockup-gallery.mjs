@@ -70,6 +70,50 @@ const ARC_FREE = new Set(['42', '43', '31', '32']);
 // The audit classified these as HAVING the arc wordmark under the 99.
 const HAS_ARC = new Set(['41', '50', '49', '46', '52', '45']);
 
+// THE MEASURED AUDIT.
+//
+// The hardcoded sets above only ever covered the 10 files in the
+// 2026-12-02 hand audit. The v9 pixel audit (tools/audit-library9.mjs)
+// measured ALL 36 gallery sources at native resolution, so the
+// classification now comes from that file instead of a hand-kept list.
+//
+//   work/audit/audit9-src.json  is produced by:
+//     node tools/audit-library9.mjs --dir work/audit/srcwebp \
+//          --out work/audit/audit9-src.json
+//
+// If it is missing the gallery falls back to the old sets, so the page
+// still renders.
+const AUDIT_JSON = path.join(SITE, 'work/audit/audit9-src.json');
+let AUDIT = null;
+try {
+  AUDIT = JSON.parse(fs.readFileSync(AUDIT_JSON, 'utf8'));
+} catch {
+  console.warn('  (no measured audit at ' + AUDIT_JSON + ' - falling back to the hand-audit sets)');
+}
+
+// Turn one audit row into the mark classification the gallery shows.
+//
+//   clean     the U99 mark, nothing arced under it - the usable ones
+//   arc       an arced wordmark under the 99
+//   gold      a GOLD logo instead of the white mark
+//   wordmark  a wordmark row where the mark should be
+//   none      no cap mark at all in the frame
+function classify(r) {
+  if (!r) return { mark: 'unknown', arc: 'unknown' };
+  if (r.verdict === 'USABLE') return { mark: 'clean', arc: 'clean' };
+  if (r.verdict === 'NO-MARK') return { mark: 'none', arc: 'none' };
+  // REJECT
+  if (r.detector === 'wordmark') return { mark: 'wordmark', arc: 'arc' };
+  if (r.arc !== undefined && r.arc >= 4) return { mark: 'arc', arc: 'arc' };
+  if (r.capGold > 0) return { mark: 'gold', arc: 'none' };
+  return { mark: 'reject', arc: 'unknown' };
+}
+const AUDIT_BY_NUM = new Map();
+if (AUDIT) for (const r of AUDIT) {
+  if (r.num === null || r.num === undefined) continue;
+  AUDIT_BY_NUM.set(String(r.num).padStart(2, '0'), r);
+}
+
 const manifest = [];
 
 for (const f of files) {
@@ -103,6 +147,11 @@ for (const f of files) {
     .webp({ quality: 88 })
     .toFile(headOut);
 
+  const audited = AUDIT_BY_NUM.get(String(num).padStart(2, '0'));
+  const cls = audited
+    ? classify(audited)
+    : { mark: 'unknown', arc: num ? (ARC_FREE.has(num) ? 'clean' : HAS_ARC.has(num) ? 'arc' : 'unknown') : 'n/a' };
+
   manifest.push({
     file: f,
     slug,
@@ -112,7 +161,13 @@ for (const f of files) {
     w: meta.width,
     h: meta.height,
     kb: Math.round(fs.statSync(src).size / 1024),
-    arc: num ? (ARC_FREE.has(num) ? 'clean' : HAS_ARC.has(num) ? 'arc' : 'unknown') : 'n/a',
+    arc: cls.arc,
+    mark: cls.mark,
+    audited: !!audited,
+    detector: audited ? audited.detector : null,
+    n99: audited && audited.n99 ? audited.n99W + 'x' + audited.n99H : null,
+    arcGlyphs: audited && audited.arc !== undefined ? audited.arc : null,
+    capGold: audited && audited.capGold !== undefined ? audited.capGold : null,
     installed: INSTALLED[num] ? INSTALLED[num].out : null,
     installedNote: INSTALLED[num] ? INSTALLED[num].note : null,
   });
@@ -131,5 +186,5 @@ console.log('');
 console.log('arc classification:');
 for (const m of manifest) {
   const flag = m.installed ? '  <== INSTALLED' : '';
-  console.log('  ' + (m.num || '  -').padEnd(3) + m.arc.padEnd(8) + ' ' + m.file + flag);
+  console.log('  ' + (m.num || '  -').padEnd(3) + String(m.mark).padEnd(9) + String(m.arc).padEnd(8) + ' ' + m.file + flag);
 }

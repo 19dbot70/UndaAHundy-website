@@ -17,17 +17,19 @@ import path from 'node:path';
 // Both the images and this page are in .gitignore, so nothing here can
 // reach a deploy.
 //
-// The arc column is the 2026-12-02 audit result:
-//   clean = the mark has NO arced wordmark under the 99, which is what the
-//           real product hat has. These are the usable ones.
-//   arc   = "UNDA A HUNDY" (or similar) is arced under the 99.
-//   unknown = never audited.
+// The mark column is the MEASURED audit result from
+// tools/audit-library9.mjs (work/audit/audit9-src.json), which checked
+// all 36 library sources at native resolution:
 //
-// IMPORTANT: the arc column is inherited from the audit by mock number, and
-// it is a SCREEN, not a substitute for looking. Some entries are marked
-// "unknown" because the audit only classified the numbered mockups it was
-// chasing. The named lifestyle shots (00, 27, 53, 55, 57, 60, 61, 64, 65,
-// 66...) were never audited at all.
+//   clean     the U99 mark with nothing arced under it - the usable ones
+//   arc       an arced wordmark under the 99
+//   gold      a GOLD logo instead of the white mark
+//   wordmark  a wordmark row where the mark should be
+//   none      no cap mark in the frame at all
+//   unknown   never audited
+//
+// Before this, only 10 files had ever been classified and the rest were
+// "not yet audited".
 
 const manifestPath = path.resolve('public/images/mockups/manifest.json');
 
@@ -39,15 +41,22 @@ try {
   missing = true;
 }
 
-const clean = entries.filter((e) => e.arc === 'clean');
-const arc = entries.filter((e) => e.arc === 'arc');
-const unknown = entries.filter((e) => e.arc === 'unknown' || e.arc === 'n/a');
+const markOf = (e) => e.mark || (e.arc === 'clean' ? 'clean' : e.arc === 'arc' ? 'arc' : 'unknown');
+const clean = entries.filter((e) => markOf(e) === 'clean');
+const arc = entries.filter((e) => markOf(e) === 'arc');
+const wordmark = entries.filter((e) => markOf(e) === 'wordmark');
+const gold = entries.filter((e) => markOf(e) === 'gold');
+const none = entries.filter((e) => markOf(e) === 'none');
+const unknown = entries.filter((e) => markOf(e) === 'unknown');
 const installed = entries.filter((e) => e.installed);
 
 const groups = [
   { key: 'clean', label: 'Clean U99 - no arc under the 99', list: clean, note: 'These match the real product hat. Three are already installed on the site.' },
-  { key: 'unknown', label: 'Not yet audited', list: unknown, note: 'Never checked for arc text. Worth a look before the drop.' },
   { key: 'arc', label: 'Has the arced wordmark under the 99', list: arc, note: 'These do not match the real hat.' },
+  { key: 'wordmark', label: 'Wordmark where the mark should be', list: wordmark, note: 'No clean U99 - a wordmark row sits in its place.' },
+  { key: 'gold', label: 'Gold logo instead of the white mark', list: gold, note: 'A gold logo, not the white U99 mark.' },
+  { key: 'none', label: 'No cap mark in the frame', list: none, note: 'Nothing to audit - no mark on the cap or shirt.' },
+  { key: 'unknown', label: 'Not yet audited', list: unknown, note: 'Never checked for arc text. Worth a look before the drop.' },
 ];
 ---
 
@@ -74,8 +83,11 @@ const groups = [
     {!missing && (
       <div class="gal-legend">
         <div><strong>{clean.length}</strong> clean</div>
-        <div><strong>{unknown.length}</strong> not audited</div>
         <div><strong>{arc.length}</strong> arced</div>
+        <div><strong>{wordmark.length}</strong> wordmark</div>
+        <div><strong>{gold.length}</strong> gold</div>
+        <div><strong>{none.length}</strong> no mark</div>
+        <div><strong>{unknown.length}</strong> not audited</div>
         <div><strong>{installed.length}</strong> installed on site</div>
       </div>
     )}
@@ -99,6 +111,12 @@ const groups = [
                 <span class="gal-num">{e.num ? `mock-${e.num}` : e.file.replace(/\.(png|jpg|jpeg)$/i, '')}</span>
                 <span class="gal-file">{e.file}</span>
                 <span class="gal-meta">{e.w}&times;{e.h} &middot; {e.kb} KB</span>
+                {e.mark && e.mark !== 'unknown' && (
+                  <span class={`gal-mark gal-mark-${e.mark}`}>{e.mark}</span>
+                )}
+                {e.n99 && (
+                  <span class="gal-meta">99 {e.n99} &middot; {e.arcGlyphs ?? 0} arc glyphs{e.capGold ? ' &middot; gold ' + e.capGold : ''}</span>
+                )}
                 {e.installed && (
                   <span class="gal-installed">INSTALLED &rarr; {e.installed}</span>
                 )}
@@ -157,6 +175,16 @@ const groups = [
   .gal-num { font-weight: 700; color: var(--uah-gold, #F5C518); font-size: .95rem; }
   .gal-file { font-size: .74rem; color: #b5b5b5; word-break: break-word; line-height: 1.35; }
   .gal-meta { font-size: .72rem; color: #777; }
+  .gal-mark {
+    align-self: flex-start; font-size: .68rem; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; border-radius: 3px; padding: .22rem .45rem;
+    border: 1px solid currentColor;
+  }
+  .gal-mark-clean { color: #39FF6B; background: rgba(57,255,107,.10); }
+  .gal-mark-arc { color: #FF6060; background: rgba(255,96,96,.10); }
+  .gal-mark-wordmark { color: #FF9F45; background: rgba(255,159,69,.10); }
+  .gal-mark-gold { color: var(--uah-gold, #F5C518); background: rgba(245,197,24,.12); }
+  .gal-mark-none { color: #8a8a8a; background: rgba(255,255,255,.05); }
   .gal-installed {
     margin-top: .3rem; font-size: .68rem; font-weight: 700; letter-spacing: .06em;
     color: #0A0A0A; background: var(--uah-gold, #F5C518);
