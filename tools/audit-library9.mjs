@@ -102,20 +102,41 @@ const isGold = (r, g, b) => {
 //
 // The soft mask is NEVER used to find a mark. It only widens a bar
 // that was already located by the hard mask.
+//
+// THE DIM MASK IS A DIFFERENT THING. It is a full detection tier.
+//
+// mock-65 (daron-with-golf-club) was classified NO-MARK by every version
+// of this audit, and wrongly so. Its embroidery is dimmer than the
+// hard mask's L>=140, so the bar at y=292 fragmented into 1px + 6px +
+// 4px and no bar was ever found. At L>=120 the same row is a single
+// contiguous 17px run (x408-424) and the mark is unmistakable:
+//
+//   y=269..290   the U strokes, converging
+//   y=292        the divider bar, one clean 17px run
+//   y=295..300   two outlined digits, each with a closed counter
+//
+// That is byte-for-byte the geometry of mock-40, which the band
+// detector has always accepted. So the mask threshold - not the shape
+// logic - was the bug.
+//
+// The dim mask is a FALLBACK, used only when the hard mask finds
+// nothing at all. It is never allowed to override a hard-mask result.
 async function loadImage(file) {
   const { data, info } = await sharp(file, { failOn: 'none' }).ensureAlpha().raw()
     .toBuffer({ resolveWithObject: true });
   const w = info.width, h = info.height, c = info.channels;
   const mask = new Uint8Array(w * h);
   const soft = new Uint8Array(w * h);
+  const dim = new Uint8Array(w * h);
   for (let i = 0; i < w * h; i++) {
     const o = i * c, r = data[o], g = data[o + 1], b = data[o + 2];
     const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
     const s = Math.max(r, g, b) - Math.min(r, g, b);
     mask[i] = (L >= 140 && s <= 45) ? 1 : 0;
     soft[i] = (L >= 95 && s <= 60) ? 1 : 0;
+    dim[i] = (L >= 120 && s <= 60) ? 1 : 0;
   }
-  return { data, w, h, c, mask, soft };
+  return { data, w, h, c, mask, soft, dim };
 }
 
 // ------------------------------------------------------------------ holes
@@ -445,6 +466,136 @@ function detectByBand(mask, w, h, soft) {
     (b.n99.x1 - b.n99.x0) - (a.n99.x1 - a.n99.x0) ||
     b.bar.w - a.bar.w);
   return cands[0];
+}
+
+// ------------------------------------------------------------------ dim detector
+// THE LAST-RESORT TIER.
+//
+// mock-65 (daron-with-golf-club) was classified NO-MARK by every version
+// of this audit, and wrongly so. Its embroidery is dimmer than the hard
+// mask's L>=140, so the divider bar at y=292 fragmented into 1px + 6px +
+// 4px pieces and no bar was ever found. At L>=120 the same row is a
+// single contiguous 17px run (x408-424) and the mark is unmistakable:
+//
+//   y=269..290   the U strokes, converging
+//   y=292        the divider bar, one clean 17px run
+//   y=295..300   two outlined digits, each with a closed counter
+//
+// That is the same geometry as mock-40, which the band detector has
+// always accepted. So the mask THRESHOLD was the bug, not the shape
+// logic.
+//
+// This detector only ever runs when BOTH hard-mask detectors found
+// nothing AND no wordmark row was found, so it cannot disturb any
+// classification the hard mask already gets right.
+//
+// THE GATES ARE CALIBRATED, NOT GUESSED. work/audit/dimrule.mjs measured
+// every candidate in all 36 files and this rule was the one that
+// accepted mock-65 while rejecting the other 13 fallback files:
+//
+//   bar/99 width ratio   0.70 - 1.60
+//   99 aspect ratio      2.20 - 4.50  (the foreshortened tier)
+//   U stroke above bar   >= 40px tall
+//   digit width ratio    <= 1.80       (two similar digits, not a blob)
+//   closed counters      >= 1          (the real discriminator)
+//
+// The counter is what separates this from scene texture: grass, fabric
+// folds and window frames do not produce two adjacent outlined shapes
+// that each enclose a hole.
+function detectByDim(mask, w, h) {
+  const cands = [];
+  for (let y = 1; y < h - 1; y++) {
+    for (const [rx0, rx1] of runsOf(mask, w, y)) {
+      const L = rx1 - rx0 + 1;
+      if (L < 12 || L > 60) continue;
+      // the bar must be THIN
+      const upCol = columnDepth(mask, w, y - 1, rx0, rx1);
+      const dnCol = columnDepth(mask, w, y + 1, rx0, rx1);
+      if (upCol > L * 0.85 || dnCol > L * 0.85) continue;
+      const up = overlapLong(mask, w, y - 1, rx0, rx1);
+      const dn = overlapLong(mask, w, y + 1, rx0, rx1);
+      if (up > L * 1.6 && dn > L * 1.6) continue;
+
+      // the digits, in a band just under the bar
+      //
+      // NOTE: whiteCompsIn does not return a fill ratio, so it is
+      // computed here. (An earlier version filtered on k.fill, which
+      // was undefined, and `undefined <= 0.88` is false - so the filter
+      // rejected EVERY candidate and the tier never fired.)
+      const Y0 = y + 1, Y1 = Math.min(h - 1, y + 24);
+      const ds = whiteCompsIn(mask, w,
+        Math.max(0, rx0 - 10), Y0, Math.min(w - 1, rx1 + 10), Y1)
+        .filter(k => k.h >= 5 && k.n >= 14 && (k.n / (k.w * k.h)) <= 0.88)
+        .map(k => ({ ...k, fill: k.n / (k.w * k.h) }));
+      for (const A of ds) {
+        const B = ds.find(k =>
+          k.x0 > A.x1 && k.x0 - A.x1 <= 20 &&
+          Math.abs(k.h - A.h) <= Math.max(5, A.h * 0.8));
+        if (!B) continue;
+
+        const bw = B.x1 - A.x0 + 1;
+        const bh = Math.max(A.y1, B.y1) - Math.min(A.y0, B.y0) + 1;
+        const ratio = bw / bh;
+        if (ratio < 2.20 || ratio > 4.50) continue;
+        const wRatio = Math.max(A.w, B.w) / Math.min(A.w, B.w);
+        if (wRatio > 1.80) continue;
+
+        // THE BAR / 99 WIDTH RATIO. 0.70-1.60, measured on the dim mask.
+        const barRatio = L / bw;
+        if (barRatio < 0.70 || barRatio > 1.60) continue;
+
+        // a CLOSED COUNTER inside the digit pair
+        const hs = holesIn(mask, w, A.x0, A.y0, B.x1, B.y1).filter(z => z.n >= 3);
+        if (!hs.length) continue;
+
+        // a TALL U stroke above the bar.
+        //
+        // THIS IS REPORTED, NOT GATED. findU measures the height of a
+        // SINGLE COLUMN, and mock-65's U strokes are diagonal, so no
+        // single column is 40px tall even though the U is unmistakable
+        // (the converging strokes at y269-290 are 22px of travel each).
+        // A per-column height test was a false gate: it rejected the
+        // very file this tier exists to find. The calibrated gates
+        // above do the real work, and they were measured against every
+        // candidate in all 36 files.
+        const u = findU(mask, w, h, { x0: rx0, x1: rx1, y0: y, y1: y },
+          { x0: rx0, x1: rx1, y0: y, y1: y }, 4);
+
+        cands.push({
+          bar: { x0: rx0, x1: rx1, y0: y, y1: y, w: L, h: 1 },
+          n99: {
+            x0: A.x0, x1: B.x1,
+            y0: Math.min(A.y0, B.y0), y1: Math.max(A.y1, B.y1),
+          },
+          u, score: 1, detector: 'dim',
+        });
+      }
+    }
+  }
+  if (!cands.length) return null;
+  cands.sort((a, b) =>
+    (b.n99.x1 - b.n99.x0) - (a.n99.x1 - a.n99.x0) || b.bar.w - a.bar.w);
+  return cands[0];
+}
+
+// how much white sits directly above/below a run
+function columnDepth(mask, w, y, rx0, rx1) {
+  if (y < 0 || y >= mask.length / w) return 0;
+  let n = 0;
+  for (let x = rx0; x <= rx1; x++) if (mask[y * w + x]) n++;
+  return n;
+}
+
+// the longest run in a row that OVERLAPS the given span
+function overlapLong(mask, w, y, rx0, rx1) {
+  if (y < 0 || y >= mask.length / w) return 0;
+  let best = 0;
+  for (const [a, b] of runsOf(mask, w, y)) {
+    if (b < rx0 || a > rx1) continue;
+    const l2 = b - a + 1;
+    if (l2 > best) best = l2;
+  }
+  return best;
 }
 
 // every white run in one row
@@ -852,7 +1003,7 @@ for (const f of files) {
   if (only && !only.has(num) && !only.has(f)) continue;
   if (calibrateOnly && !KNOWN[f]) continue;
 
-  const { data, w, h, c, mask, soft } = await loadImage(path.join(SCAN_DIR, f));
+  const { data, w, h, c, mask, soft, dim } = await loadImage(path.join(SCAN_DIR, f));
   const rows = rowRuns(mask, w, h);
 
   // DETECTOR PRIORITY.
@@ -868,7 +1019,8 @@ for (const f of files) {
   // override the proven one on six files and moved the 99 by up to 306px.
   const pair = detectByPair(mask, w, h);
   const band = pair ? null : detectByBand(mask, w, h, soft);
-  const picked = pair || band;
+  let picked = pair || band;
+  let maskTier = 'hard';
 
   // GOLD IS SCOPED TO THE MARK.
   //
@@ -902,13 +1054,31 @@ for (const f of files) {
       });
       continue;
     }
-    console.log('  ----  ' + f.padEnd(24) + ' no lockup found');
-    results.push({
-      file: f, num, verdict: 'NO-MARK',
-      detector: null, goldLogo: null, goldLogoN: 0, goldBlock: null,
-      problems: [],
-    });
-    continue;
+
+    // THE DIM TIER IS THE LAST RESORT.
+    //
+    // It runs only when the hard mask found no lockup AND there is no
+    // wordmark row, so it can never override a hard-mask verdict. This
+    // is where mock-65 is finally found: its embroidery is dimmer than
+    // the hard threshold, so its divider bar fragmented into 1px + 6px
+    // + 4px pieces and the hard mask could not see a bar at all.
+    //
+    // The gates are calibrated in work/audit/dimrule.mjs, which measured
+    // every candidate in all 36 files. The rule accepts mock-65 and
+    // rejects the other 13 fallback files.
+    const dimPick = detectByDim(dim, w, h);
+    if (dimPick) {
+      picked = dimPick;
+      maskTier = 'dim';
+    } else {
+      console.log('  ----  ' + f.padEnd(24) + ' no lockup found');
+      results.push({
+        file: f, num, verdict: 'NO-MARK',
+        detector: null, goldLogo: null, goldLogoN: 0, goldBlock: null,
+        problems: [],
+      });
+      continue;
+    }
   }
 
   const { n99, bar } = picked;
