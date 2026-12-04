@@ -27,3 +27,29 @@ pnpm-debug.log*
 
 # one-off analysis scripts (image measurement, cutout generation)
 .tmp-*.mjs
+
+# Local mockup gallery assets.
+#
+# These are staged from the OneDrive library by tools/stage-mockup-gallery.mjs
+# for the /mockups dev page. Astro copies public/ verbatim into dist/, so if
+# this folder is ever committed it ships ~2 MB of gallery images plus a
+# manifest on EVERY deploy - and the gallery page itself is a dev-only page
+# that must never reach production.
+#
+# The source of truth for these images is the OneDrive library, not the repo.
+# The build guard in tools/verify-no-dev-in-build.mjs also fails the build if
+# this folder ever reaches a production dist/, so there are two independent
+# protections here.
+public/images/mockups/
+
+# NOTE on the dev pages:
+#
+# The scratch/decision pages (style-options, u99-options, option-c-proof,
+# mockups) live in dev/pages/, NOT src/pages/. Their source of truth is
+# committed to git. tools/sync-dev-pages.mjs copies them into src/pages/
+# for a dev/staging build and keeps them out for a production build.
+#
+# Do NOT add src/pages/<devpage>.astro to this file. A gitignore entry does
+# not protect a tracked file, and the protection here is structural: the
+# pages are not in the build path at all until the sync step puts them
+# there, and only for a non-production context.

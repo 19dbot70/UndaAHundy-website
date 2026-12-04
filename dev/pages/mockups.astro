@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// LOCAL DEV GALLERY - the UAH mockup library.
+//
+// This page is NOT part of the public site. It exists so the whole mockup
+// library can be looked at in a browser instead of in a contact sheet.
+//
+// The images are staged from the OneDrive library by
+// tools/stage-mockup-gallery.mjs, which writes:
+//   public/images/mockups/full/<slug>.webp   display copy (900px, q82)
+//   public/images/mockups/head/<slug>.webp   head/cap band for embroidery
+//   public/images/mockups/manifest.json       the index this page reads
+//
+// Both the images and this page are in .gitignore, so nothing here can
+// reach a deploy.
+//
+// The arc column is the 2026-12-02 audit result:
+//   clean = the mark has NO arced wordmark under the 99, which is what the
+//           real product hat has. These are the usable ones.
+//   arc   = "UNDA A HUNDY" (or similar) is arced under the 99.
+//   unknown = never audited.
+//
+// IMPORTANT: the arc column is inherited from the audit by mock number, and
+// it is a SCREEN, not a substitute for looking. Some entries are marked
+// "unknown" because the audit only classified the numbered mockups it was
+// chasing. The named lifestyle shots (00, 27, 53, 55, 57, 60, 61, 64, 65,
+// 66...) were never audited at all.
+
+const manifestPath = path.resolve('public/images/mockups/manifest.json');
+
+let entries = [];
+let missing = false;
+try {
+  entries = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+} catch {
+  missing = true;
+}
+
+const clean = entries.filter((e) => e.arc === 'clean');
+const arc = entries.filter((e) => e.arc === 'arc');
+const unknown = entries.filter((e) => e.arc === 'unknown' || e.arc === 'n/a');
+const installed = entries.filter((e) => e.installed);
+
+const groups = [
+  { key: 'clean', label: 'Clean U99 - no arc under the 99', list: clean, note: 'These match the real product hat. Three are already installed on the site.' },
+  { key: 'unknown', label: 'Not yet audited', list: unknown, note: 'Never checked for arc text. Worth a look before the drop.' },
+  { key: 'arc', label: 'Has the arced wordmark under the 99', list: arc, note: 'These do not match the real hat.' },
+];
+---
+
+<BaseLayout
+  title="Mockup library - Unda A Hundy"
+  description="Local dev gallery of the UAH mockup library."
+>
+<div class="gal-wrap">
+  <div class="container">
+    <div class="gal-head">
+      <h1>UAH mockup library</h1>
+      <p class="gal-sub">
+        {entries.length} library files, staged from the OneDrive library. Toggle
+        between the full frame and the head/cap band so the embroidery can be
+        judged. Local dev page - not part of the public site.
+      </p>
+      {missing && (
+        <p class="gal-warn">
+          No manifest found. Run <code>node tools/stage-mockup-gallery.mjs</code> to stage the library.
+        </p>
+      )}
+    </div>
+
+    {!missing && (
+      <div class="gal-legend">
+        <div><strong>{clean.length}</strong> clean</div>
+        <div><strong>{unknown.length}</strong> not audited</div>
+        <div><strong>{arc.length}</strong> arced</div>
+        <div><strong>{installed.length}</strong> installed on site</div>
+      </div>
+    )}
+
+    {groups.map((g) => g.list.length > 0 && (
+      <section class="gal-section">
+        <h2>{g.label} <span class="gal-count">{g.list.length}</span></h2>
+        <p class="gal-note">{g.note}</p>
+        <div class="gal-grid">
+          {g.list.map((e) => (
+            <figure class="gal-card">
+              <div class="gal-media">
+                <img
+                  src={e.head}
+                  alt={`${e.file} - head and cap`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>
+                <span class="gal-num">{e.num ? `mock-${e.num}` : e.file.replace(/\.(png|jpg|jpeg)$/i, '')}</span>
+                <span class="gal-file">{e.file}</span>
+                <span class="gal-meta">{e.w}&times;{e.h} &middot; {e.kb} KB</span>
+                {e.installed && (
+                  <span class="gal-installed">INSTALLED &rarr; {e.installed}</span>
+                )}
+              </figcaption>
+              <details class="gal-more">
+                <summary>Full frame</summary>
+                <img src={e.src} alt={`${e.file} - full frame`} loading="lazy" decoding="async" />
+              </details>
+            </figure>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</div>
+</BaseLayout>
+
+<style>
+  .gal-wrap { padding: 4rem 0 6rem; }
+  .gal-head h1 { margin-bottom: .5rem; }
+  .gal-sub { color: var(--uah-muted, #9a9a9a); max-width: 62ch; line-height: 1.6; }
+  .gal-warn {
+    margin-top: 1rem; padding: .9rem 1.1rem; border-left: 3px solid var(--uah-gold, #F5C518);
+    background: rgba(245,197,24,.08); color: #e8e8e8;
+  }
+  .gal-warn code { background: rgba(255,255,255,.08); padding: .15rem .4rem; border-radius: 3px; }
+
+  .gal-legend {
+    display: flex; flex-wrap: wrap; gap: 2rem; margin: 2rem 0 3rem;
+    padding: 1.1rem 1.4rem; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 6px; background: rgba(255,255,255,.03);
+  }
+  .gal-legend strong { display: block; font-size: 1.6rem; color: var(--uah-gold, #F5C518); line-height: 1.1; }
+
+  .gal-section { margin-bottom: 3.5rem; }
+  .gal-section h2 { display: flex; align-items: baseline; gap: .7rem; font-size: 1.35rem; }
+  .gal-count {
+    font-size: .8rem; font-weight: 700; color: var(--uah-gold, #F5C518);
+    background: rgba(245,197,24,.12); border: 1px solid rgba(245,197,24,.35);
+    border-radius: 999px; padding: .1rem .55rem;
+  }
+  .gal-note { color: var(--uah-muted, #9a9a9a); margin-bottom: 1.4rem; }
+
+  .gal-grid {
+    display: grid; gap: 1.2rem;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+  .gal-card {
+    margin: 0; border: 1px solid rgba(255,255,255,.12); border-radius: 8px;
+    background: #141414; overflow: hidden;
+  }
+  .gal-media { background: #1c1c1c; aspect-ratio: 1 / 1; overflow: hidden; }
+  .gal-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+  .gal-card figcaption { padding: .8rem .9rem; display: flex; flex-direction: column; gap: .3rem; }
+  .gal-num { font-weight: 700; color: var(--uah-gold, #F5C518); font-size: .95rem; }
+  .gal-file { font-size: .74rem; color: #b5b5b5; word-break: break-word; line-height: 1.35; }
+  .gal-meta { font-size: .72rem; color: #777; }
+  .gal-installed {
+    margin-top: .3rem; font-size: .68rem; font-weight: 700; letter-spacing: .06em;
+    color: #0A0A0A; background: var(--uah-gold, #F5C518);
+    border-radius: 3px; padding: .22rem .45rem; align-self: flex-start;
+  }
+
+  .gal-more { border-top: 1px solid rgba(255,255,255,.1); }
+  .gal-more summary {
+    cursor: pointer; padding: .6rem .9rem; font-size: .76rem; color: #9a9a9a;
+    list-style: none;
+  }
+  .gal-more summary::-webkit-details-marker { display: none; }
+  .gal-more summary::before { content: '+ '; color: var(--uah-gold, #F5C518); font-weight: 700; }
+  .gal-more[open] summary::before { content: '- '; }
+  .gal-more img { width: 100%; display: block; background: #000; }
+</style>

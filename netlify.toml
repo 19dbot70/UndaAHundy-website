@@ -2,7 +2,21 @@
 # https://docs.netlify.com/configure-netlify/netlify-config-file/
 
 [build]
-  command = "npm run build"
+  # The sync step copies the dev-only pages and assets in or out of the build
+  # path depending on NETLIFY_CONTEXT.
+  #
+  #   main      -> NETLIFY_CONTEXT=production  -> dev pages are REMOVED and
+  #                proven absent from dist/
+  #   staging   -> NETLIFY_CONTEXT=branch-deploy -> dev pages are COPIED IN
+  #
+  # The sync runs again after the build to clean up, and then a verification
+  # step asserts that dist/ contains none of the dev pages.
+  #
+  # This exists because a .gitignore entry does NOT protect a tracked file.
+  # The three original dev pages (style-options, u99-options, option-c-proof)
+  # were already tracked in git, so they would have published to
+  # undaahundy.com on any wholesale staging -> main merge.
+  command = "node tools/sync-dev-pages.mjs --prepare && npm run build && node tools/verify-no-dev-in-build.mjs && node tools/sync-dev-pages.mjs --clean"
   publish = "dist"
 
 [build.environment]
