@@ -11,6 +11,12 @@
 // The output folder is gitignored (see .gitignore), so none of this can
 // reach a deploy by accident.
 //
+// The review gallery shows ALL 36 files, published or not. On 2026-12-06
+// Daron curated the library: 17 files were kept and published, 19 were
+// moved to an archive folder. So this script reads from BOTH the library
+// and the archive, otherwise archiving would silently shrink the review
+// gallery and the unselected files would become unreviewable.
+//
 // Usage: node tools/stage-mockup-gallery.mjs
 
 import sharp from 'sharp';
@@ -19,6 +25,7 @@ import path from 'node:path';
 
 const SITE = 'C:/Users/daron/.openclaw/workspace/projects/unda-a-hundy/site';
 const SRC = 'C:/Users/daron/OneDrive/Documents/UAH/Unda A Hundy Images/Lifestyle and mockups';
+const ARCHIVE_SRC = 'C:/Users/daron/OneDrive/Documents/UAH/Unda A Hundy Images/Archive - mockups not published';
 const OUT = path.join(SITE, 'public/images/mockups');
 const OUT_FULL = path.join(OUT, 'full');
 const OUT_HEAD = path.join(OUT, 'head');
@@ -47,7 +54,21 @@ fs.mkdirSync(OUT_HEAD, { recursive: true });
 // A leading "NN - " prefix is present for the image(N).png family, so the
 // prefix is the number. The named files keep their own prefix.
 
-const files = fs.readdirSync(SRC).filter(f => /\.(png|jpg|jpeg)$/i.test(f)).sort();
+// The review gallery covers the whole library: the files still in the
+// library folder PLUS the ones Daron moved to the archive on 2026-12-06.
+// The archive copy wins if a file somehow exists in both places, because
+// the archive is where the newest state lives after a move.
+const files = [];
+for (const dir of [SRC, ARCHIVE_SRC]) {
+  if (!fs.existsSync(dir)) continue;
+  for (const f of fs.readdirSync(dir)) {
+    if (!/\.(png|jpg|jpeg)$/i.test(f)) continue;
+    const idx = files.findIndex((x) => x.name === f);
+    if (idx >= 0) files[idx] = { name: f, dir };
+    else files.push({ name: f, dir });
+  }
+}
+files.sort((a, b) => a.name.localeCompare(b.name));
 
 function mockNumber(fname) {
   const m = fname.match(/^(\d{2})\s*-\s*/);
@@ -117,9 +138,10 @@ if (AUDIT) for (const r of AUDIT) {
 const manifest = [];
 
 for (const f of files) {
-  const src = path.join(SRC, f);
-  const base = f.replace(/\.(png|jpg|jpeg)$/i, '');
-  const num = mockNumber(f);
+  const fname = f.name;
+  const src = path.join(f.dir, fname);
+  const base = fname.replace(/\.(png|jpg|jpeg)$/i, '');
+  const num = mockNumber(fname);
   const slug = (num ? 'mock-' + num : base)
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
@@ -153,7 +175,8 @@ for (const f of files) {
     : { mark: 'unknown', arc: num ? (ARC_FREE.has(num) ? 'clean' : HAS_ARC.has(num) ? 'arc' : 'unknown') : 'n/a' };
 
   manifest.push({
-    file: f,
+    file: fname,
+    archived: f.dir !== SRC,
     slug,
     num,
     src: '/images/mockups/full/' + slug + '.webp',

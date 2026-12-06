@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// PUBLIC GALLERY - the mockups Daron chose to keep.
+//
+// This is NOT the local review gallery. The review gallery (dev/pages/
+// mockups.astro) shows all 36 library files and never reaches a deploy.
+// This page shows ONLY the 17 selected files, and it is a normal public
+// route.
+//
+// The selection lives in tools/mockup-selection.json, which is the single
+// source of truth for what is public. tools/publish-mockup-gallery.mjs
+// converts those files to webp and writes public/images/gallery/, and this
+// page reads the manifest that tool wrote.
+//
+// The mark badge is MEASURED, not eyeballed: it comes from the pixel audit
+// (work/audit/audit9-src.json, produced by tools/audit-library9.mjs).
+//
+//   clean     the U99 mark with nothing arced under it
+//   arc       an arced wordmark under the 99
+//   gold      a GOLD logo instead of the white mark
+//   wordmark  a wordmark row where the mark should be
+//   none      no mark in the frame
+// ---
+
+const manifestPath = path.resolve('public/images/gallery/manifest.json');
+
+let entries = [];
+try {
+  entries = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+} catch {
+  entries = [];
+}
+
+const clean = entries.filter((e) => e.mark === 'clean');
+const others = entries.filter((e) => e.mark !== 'clean');
+
+const MARK_TEXT = {
+  clean: 'Clean U99 mark',
+  arc: 'Arced wordmark under the 99',
+  gold: 'Gold logo, not the white mark',
+  wordmark: 'Wordmark where the mark should be',
+  none: 'No mark in the frame',
+  unknown: 'Not classified',
+};
+---
+
+<BaseLayout
+  title="Gallery — Unda A Hundy"
+  description="The Unda A Hundy mockup gallery: caps, hoodies, and tees on the people who wear them."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Gallery</span>
+      <h1>The Look, On People</h1>
+      <p class="lede">
+        Every mockup here was measured for the mark before it went up. The
+        badge tells you exactly what the embroidery looks like — clean U99,
+        an arced wordmark, gold, or nothing at all.
+      </p>
+    </div>
+  </section>
+
+  {entries.length === 0 ? (
+    <section>
+      <div class="container">
+        <p class="prose">The gallery is being prepared. Check back soon.</p>
+      </div>
+    </section>
+  ) : (
+    <>
+      <section>
+        <div class="container">
+          <h2 class="gal-title">Clean U99 Mark <span class="gal-count">{clean.length}</span></h2>
+          <p class="gal-sub">
+            The U99 mark with nothing arced under it. These match the real
+            product hat.
+          </p>
+          <ul class="gal-grid" role="list">
+            {clean.map((e) => (
+              <li class="gal-card">
+                <figure class="gal-media">
+                  <img
+                    src={e.head}
+                    alt={`${e.label} — the cap band, showing the mark`
+                    }
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <div class="gal-body">
+                  <span class="gal-num">mock-{e.num}</span>
+                  <span class="gal-label">{e.label}</span>
+                  <span class:list={['gal-mark', `gal-mark-${e.mark}`]}>{MARK_TEXT[e.mark]}</span>
+                  {e.duplicateOf && (
+                    <span class="gal-dup">Same image as mock-{e.duplicateOf.join(', mock-')}</span>
+                  )}
+                  <details class="gal-more">
+                    <summary>See the full frame</summary>
+                    <img
+                      src={e.src}
+                      alt={`${e.label} — full frame`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </details>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {others.length > 0 && (
+        <section class="section--soft">
+          <div class="container">
+            <h2 class="gal-title">Also in the Gallery <span class="gal-count">{others.length}</span></h2>
+            <p class="gal-sub">
+              Kept on the website, but the measured badge says the mark is not
+              the clean U99 — so it is shown here with the honest label rather
+              than passed off as product photography.
+            </p>
+            <ul class="gal-grid" role="list">
+              {others.map((e) => (
+                <li class="gal-card">
+                  <figure class="gal-media">
+                    <img
+                      src={e.head}
+                      alt={`${e.label} — the cap band, showing the mark`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                  <div class="gal-body">
+                    <span class="gal-num">mock-{e.num}</span>
+                    <span class="gal-label">{e.label}</span>
+                    <span class:list={['gal-mark', `gal-mark-${e.mark}`]}>{MARK_TEXT[e.mark]}</span>
+                    <details class="gal-more">
+                      <summary>See the full frame</summary>
+                      <img
+                        src={e.src}
+                        alt={`${e.label} — full frame`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </details>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <section class="cta-final">
+        <div class="container">
+          <h2>Get the first drop.</h2>
+          <p>
+            Join the list for first access to the Break 100 Club launch.
+          </p>
+          <div class="btn-row" style="justify-content: center;">
+            <a
+              class="btn btn--primary"
+              href="mailto:hello@undaahundy.com?subject=Put%20me%20on%20the%20UAH%20list"
+            >
+              Join the list
+            </a>
+            <a class="btn btn--ghost" href="/apparel">See the apparel</a>
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+</BaseLayout>
+
+<style>
+  .gal-title { display: flex; align-items: baseline; gap: .7rem; margin-bottom: .6rem; }
+  .gal-count {
+    font-size: .8rem; font-weight: 700; color: var(--uah-black);
+    background: var(--uah-gold); border-radius: 999px; padding: .1rem .55rem;
+  }
+  .gal-sub { color: var(--uah-gray-500); max-width: 62ch; margin-bottom: 2rem; }
+
+  .gal-grid {
+    display: grid; gap: 1.4rem; margin: 0; padding: 0;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+
+  .gal-card {
+    margin: 0; list-style: none;
+    border: 1px solid #E2E2E2; border-radius: var(--uah-radius);
+    background: #fff; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+
+  .gal-media { margin: 0; background: #F4F4F4; aspect-ratio: 1 / 1; overflow: hidden; }
+  .gal-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+  .gal-body {
+    padding: .85rem 1rem 1rem;
+    display: flex; flex-direction: column; gap: .35rem;
+  }
+  .gal-num { font-weight: 700; color: #1A1A1A; font-size: .95rem; }
+  .gal-label { font-size: .82rem; color: var(--uah-gray-500); }
+
+  .gal-mark {
+    align-self: flex-start; font-size: .68rem; font-weight: 700;
+    letter-spacing: .05em; text-transform: uppercase;
+    border-radius: 3px; padding: .22rem .5rem; border: 1px solid currentColor;
+  }
+  .gal-mark-clean { color: #1A7F3C; background: rgba(26,127,60,.09); }
+  .gal-mark-arc { color: #B3261E; background: rgba(179,38,30,.09); }
+  .gal-mark-wordmark { color: #A05A00; background: rgba(160,90,0,.09); }
+  .gal-mark-gold { color: #7A5A00; background: rgba(245,197,24,.22); }
+  .gal-mark-none { color: var(--uah-gray-500); background: rgba(110,110,110,.07); }
+  .gal-mark-unknown { color: var(--uah-gray-500); background: rgba(110,110,110,.07); }
+
+  .gal-dup { font-size: .7rem; color: var(--uah-gray-500); font-style: italic; }
+
+  .gal-more { border-top: 1px solid #EDEDED; margin-top: .35rem; }
+  .gal-more summary {
+    cursor: pointer; padding: .55rem 1rem; font-size: .76rem;
+    color: var(--uah-gray-500); list-style: none;
+  }
+  .gal-more summary::-webkit-details-marker { display: none; }
+  .gal-more summary::before { content: '+ '; color: var(--uah-gold); font-weight: 700; }
+  .gal-more[open] summary::before { content: '- '; }
+  .gal-more img { width: 100%; display: block; background: #000; }
+</style>

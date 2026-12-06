@@ -99,6 +99,88 @@ if (fs.existsSync(sitemapPath)) {
   notes.push('no sitemap-0.xml found (sitemap may be disabled)');
 }
 
+// 5. the PUBLISHED gallery must contain exactly the selected mockups.
+//
+// The published gallery is public by design (Daron curated it on
+// 2026-12-06), so the guard cannot simply forbid it. What it CAN do is
+// prove that the published set matches tools/mockup-selection.json exactly,
+// so a file that was archived can never reappear in a deploy and a
+// selected file can never go missing.
+const SELECTION = path.join(SITE, 'tools/mockup-selection.json');
+if (fs.existsSync(SELECTION)) {
+  const sel = JSON.parse(fs.readFileSync(SELECTION, 'utf8'));
+  const wantNums = sel.keep.map((k) => 'mock-' + k.num);
+  const wantFiles = new Set(sel.keep.map((k) => k.file));
+
+  const galleryDist = path.join(DIST, 'images/gallery');
+  if (!fs.existsSync(galleryDist)) {
+    if (wantNums.length) {
+      problems.push('published gallery folder is missing from dist/ (expected ' + wantNums.length + ' images)');
+    }
+  } else {
+    const gotFull = fs.readdirSync(path.join(galleryDist, 'full')).filter((f) => f.endsWith('.webp'));
+    const gotNums = gotFull.map((f) => f.replace(/\.webp$/, '')).sort();
+
+    for (const n of gotNums) {
+      if (!wantNums.includes(n)) {
+        problems.push('published gallery contains a file that is NOT in the selection: ' + n);
+      }
+    }
+    for (const n of wantNums) {
+      if (!gotNums.includes(n)) {
+        problems.push('published gallery is missing a selected file: ' + n);
+      }
+    }
+
+    // The manifest must agree with the selection too.
+    const manPath = path.join(galleryDist, 'manifest.json');
+    if (!fs.existsSync(manPath)) {
+      problems.push('published gallery has no manifest.json');
+    } else {
+      const man = JSON.parse(fs.readFileSync(manPath, 'utf8'));
+      for (const e of man) {
+        if (!wantFiles.has(e.file)) {
+          problems.push('published gallery manifest lists an unselected file: ' + e.file);
+        }
+      }
+      if (man.length !== wantNums.length) {
+        problems.push('published gallery manifest has ' + man.length + ' entries, selection has ' + wantNums.length);
+      }
+    }
+  }
+} else {
+  problems.push('tools/mockup-selection.json is missing - cannot verify the published gallery');
+}
+
+// 6. no ARCHIVED mockup may appear anywhere in the build.
+//
+// The archived files were moved out of the library on 2026-12-06. Their
+// bytes are gone from public/, but this check catches the case where an
+// archived image was copied back in under a different name.
+const ARCHIVE_DIR = 'C:/Users/daron/OneDrive/Documents/UAH/Unda A Hundy Images/Archive - mockups not published';
+if (fs.existsSync(ARCHIVE_DIR)) {
+  const archivedNames = new Set(
+    fs.readdirSync(ARCHIVE_DIR).filter((f) => /\.(png|jpg|jpeg)$/i.test(f)).map((f) => f.toLowerCase())
+  );
+  if (archivedNames.size) {
+    const galleryFiles = [];
+    const walkFiles = (dir) => {
+      if (!fs.existsSync(dir)) return;
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) walkFiles(p);
+        else if (/\.(png|jpg|jpeg)$/i.test(e.name)) galleryFiles.push(p);
+      }
+    };
+    walkFiles(path.join(DIST, 'images'));
+    for (const f of galleryFiles) {
+      if (archivedNames.has(path.basename(f).toLowerCase())) {
+        problems.push('an ARCHIVED mockup is present in the build: ' + path.relative(DIST, f));
+      }
+    }
+  }
+}
+
 const ctx = process.env.NETLIFY_CONTEXT || '(unset -> local dev)';
 const isProduction = ctx === 'production';
 
@@ -108,6 +190,7 @@ console.log('mode            : ' + (isProduction ? 'STRICT (production)' : 'REPO
 console.log('dist/ html files checked : ' + htmlFiles.length);
 console.log('dev routes guarded       : ' + DEV_ROUTES.join(', '));
 console.log('dev assets guarded       : ' + DEV_ASSET_PATHS.length + ' folders');
+console.log('published gallery        : checked against tools/mockup-selection.json');
 console.log('');
 
 if (notes.length) {
