@@ -87,6 +87,28 @@ const FILES = [
 const DEG = 2;
 const TOL = 12;
 const CAST_MIN = 8;
+
+// --- the burned-in watermark band ---
+//
+// Every source photo carries a "Citizens of the Internet" wordmark burned
+// into the backdrop at the top of the frame.
+//
+// It is INK, not backdrop, so the border flood cannot remove it: the flood
+// stops at the wordmark's edge and the wordmark survives as an opaque band
+// floating above the garment. That band is what was visible in the cutouts.
+//
+// Measured across the ten sources:
+//   - the wordmark's ink occupies rows 15-192
+//   - the highest GARMENT pixel in any of the ten photos is row 199
+// So rows 0-194 are backdrop plus watermark in every photo, and replacing
+// them with the modelled backdrop turns the band into ordinary backdrop
+// that the flood removes like anything else.
+//
+// The band stops 5 rows ABOVE the highest garment pixel, so no garment is
+// touched. tools/verify-cutouts.mjs asserts that the band comes out fully
+// transparent and that no garment is clipped.
+const WATERMARK_BAND_END = 194;
+
 const lum = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
 // --- least squares fit of a degree-DEG polynomial surface ---
@@ -157,19 +179,43 @@ async function rebuild(srcName, outBase, kind) {
   for (let ch = 0; ch < 3; ch++) {
     const samples = [];
     const edge = 2;
+    // The TOP border ring carries the watermark, so it must not be used to
+    // fit the backdrop - it would drag the model down over the wordmark and
+    // the wordmark would then survive as a difference from the model.
+    //
+    // Fit from the BOTTOM ring and the side columns BELOW the watermark band
+    // instead. Those are pure backdrop, and the quadratic surface is fitted
+    // over the whole frame anyway, so the top of the frame is still
+    // extrapolated smoothly.
+    const topClean = WATERMARK_BAND_END + 6;
     for (let x = 0; x < w; x += 2) {
-      for (const y of [0, 1, edge, h - 1 - edge, h - 2, h - 1]) {
+      for (const y of [h - 1 - edge, h - 2, h - 1]) {
         const o = (y * w + x) * c;
         samples.push({ u: x / w, v: y / h, val: data[o + ch] });
       }
     }
-    for (let y = 0; y < h; y += 2) {
+    for (let y = topClean; y < h; y += 2) {
       for (const x of [0, 1, edge, w - 1 - edge, w - 2, w - 1]) {
         const o = (y * w + x) * c;
         samples.push({ u: x / w, v: y / h, val: data[o + ch] });
       }
     }
     models.push(fitPoly(samples, DEG));
+  }
+
+  // --- erase the burned-in watermark band ---
+  //
+  // See WATERMARK_BAND_END above for the measurement behind this.
+  const pix = Buffer.from(data);
+  for (let y = 0; y <= WATERMARK_BAND_END && y < h; y++) {
+    const v = y / h;
+    for (let x = 0; x < w; x++) {
+      const u = x / w, o = (y * w + x) * c;
+      for (let ch = 0; ch < 3; ch++) {
+        const m = evalPoly(models[ch], u, v, DEG);
+        pix[o + ch] = m < 0 ? 0 : m > 255 ? 255 : Math.round(m);
+      }
+    }
   }
 
   const dist = new Uint8Array(w * h);
@@ -181,7 +227,7 @@ async function rebuild(srcName, outBase, kind) {
       for (let ch = 0; ch < 3; ch++) {
         const bg = evalPoly(models[ch], u, v, DEG);
         const o = (y * w + x) * c;
-        d += Math.abs(data[o + ch] - bg);
+        d += Math.abs(pix[o + ch] - bg);
       }
       dist[y * w + x] = Math.min(255, Math.round(d));
     }
@@ -201,7 +247,7 @@ async function rebuild(srcName, outBase, kind) {
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const p = y * w + x, o = p * c;
-      const cast = data[o + 1] - data[o];
+      const cast = pix[o + 1] - pix[o];
       isBackdrop[p] = (dist[p] <= TOL || cast >= CAST_MIN) ? 1 : 0;
     }
   }
@@ -265,7 +311,7 @@ async function rebuild(srcName, outBase, kind) {
   const rgba = Buffer.alloc(w * h * 4);
   for (let p = 0; p < w * h; p++) {
     const o = p * c, qq = p * 4;
-    rgba[qq] = data[o]; rgba[qq + 1] = data[o + 1]; rgba[qq + 2] = data[o + 2];
+    rgba[qq] = pix[o]; rgba[qq + 1] = pix[o + 1]; rgba[qq + 2] = pix[o + 2];
     rgba[qq + 3] = keep[p] ? (depth[p] >= 2 ? 255 : Math.round(255 * Math.max(0, depth[p]) / 2)) : 0;
   }
 
