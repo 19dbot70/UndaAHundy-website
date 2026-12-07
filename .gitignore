@@ -28,6 +28,41 @@ pnpm-debug.log*
 # one-off analysis scripts (image measurement, cutout generation)
 .tmp-*.mjs
 
+# Local scratch: measurement scripts, backups, contact sheets, archives.
+#
+# work/ holds the throwaway measurement scripts and the backups of the
+# generated assets. The durable versions of the ones that matter live in
+# tools/ (tools/cutout-products.mjs and tools/verify-cutouts.mjs), so
+# nothing in here belongs in a commit.
+work/
+
+# Local dev server logs and the Netlify CLI cache.
+dev.log
+dev-live.log
+dev-live.err.log
+build.log
+install.log
+.netlify/
+.preview-screenshots/
+
+# The mockup library staged locally for the /mockups dev page and the
+# hat-art measurements.
+#
+# These are NOT the published gallery. The published gallery is
+# public/images/gallery/, which IS committed. The files below are the
+# working copies of the mockup library and the extracted logo art, and
+# they are re-staged from the OneDrive library by
+# tools/stage-mockup-gallery.mjs and tools/split-lockup.mjs.
+#
+# Only the eight lifestyle images the dev pages actually reference are
+# tracked (black-cap-man, black-cap-shot, bw-cap-woman, daron-golf,
+# hoodie-man, tee-front, tee-back, tee-worn). A gitignore entry does not
+# untrack anything, so adding the wildcards below cannot remove those.
+public/images/products/lifestyle/mock-*.webp
+public/images/products/lifestyle/hoodie-cap-*.webp
+public/images/products/lifestyle/signature-hat-*.webp
+public/images/products/art/
+
 # Local mockup gallery assets.
 #
 # These are staged from the OneDrive library by tools/stage-mockup-gallery.mjs
