@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoRow from '../components/PhotoRow.astro';
 // Road to 99 — the content hub (IA v1: /road-to-99/ = copy + recent videos + blogs + social).
 // Copy source: ../../copy-draft-pages-v1.md section 4.
 // Videos are web-optimized copies of the originals in ../../assets/videos/.
@@ -81,6 +82,24 @@ const topics = [
       </div>
     </div>
   </section>
+
+  <PhotoRow
+    heading="Out on the Course"
+    lede="Real rounds, real clothes. The part of the journey everybody sees."
+    photos={[
+      {
+        src: '/images/road/road-cart-duo.webp',
+        alt: 'Two golfers sitting in a golf cart on a sunny course, both wearing black Unda A Hundy caps with the white U and 99 mark',
+        caption: 'Between shots. Both in the U/99 cap.',
+      },
+      {
+        src: '/images/road/tee-trio.webp',
+        alt: 'A golfer in a black Unda A Hundy cap and black polo walking off the green, with two other golfers near a push cart behind him',
+        caption: 'Walking off the tee box, still talking about the last one.',
+        tall: true,
+      },
+    ]}
+  />
 
   <section class="section--soft">
     <div class="container">

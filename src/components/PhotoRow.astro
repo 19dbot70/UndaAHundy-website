@@ -1,0 +1,189 @@
+---
+// PhotoRow - a row of real photographs from the rounds.
+//
+// WHY THESE ARE DIFFERENT FROM THE CREW PHOTO
+//   The CrewPhoto component uses a lifestyle MOCKUP (a composited render of
+//   five golfers). This component is for GENUINE photographs: real rounds,
+//   real people, real clothes, taken on the day.
+//
+//   The distinction matters for honesty. A mockup can be captioned as a
+//   scene. A real photo of real people is a record of an actual day, so the
+//   captions describe what happened rather than implying a customer
+//   relationship that does not exist.
+//
+//   The "the crew" of the brand is whoever buys the gear. These people are
+//   the ROAD TO 99 round - Daron's actual golfing friends - which is a
+//   different and more honest claim.
+//
+// USAGE
+//   <PhotoRow
+//     heading="Out on the Course"
+//     photos={[ { src, alt, caption, tall? } ]}
+//   />
+//
+interface Photo {
+  src: string;
+  alt: string;
+  caption: string;
+  tall?: boolean;
+  portrait?: boolean;
+}
+
+interface Props {
+  heading?: string;
+  lede?: string;
+  photos: Photo[];
+  tone?: 'light' | 'dark';
+}
+
+const {
+  heading = 'Out on the Course',
+  lede = 'Real rounds. Real clothes. The part everybody sees.',
+  photos,
+  tone = 'light',
+} = Astro.props;
+---
+
+<section class:list={['photo-row', tone === 'dark' && 'photo-row--dark']}>
+  <div class="container">
+    <div class="photo-row__head">
+      <h2>{heading}</h2>
+      <p>{lede}</p>
+    </div>
+    <ul class="photo-row__grid" role="list">
+      {photos.map((p) => (
+        <li class:list={[
+          'photo-row__item',
+          p.tall && 'photo-row__item--tall',
+          p.portrait && 'photo-row__item--portrait',
+        ]}>
+          <figure class="photo-row__frame">
+            <img
+              src={p.src}
+              alt={p.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <figcaption class="photo-row__caption">{p.caption}</figcaption>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .photo-row {
+    padding: 64px 0 56px;
+    background: var(--uah-white);
+  }
+
+  .photo-row__head {
+    max-width: 68ch;
+    margin: 0 auto 32px;
+    text-align: center;
+  }
+
+  .photo-row__head h2 {
+    margin-bottom: 10px;
+  }
+
+  .photo-row__head p {
+    color: var(--uah-gray-500);
+    margin: 0;
+  }
+
+  .photo-row__grid {
+    display: grid;
+    gap: 1.4rem;
+    margin: 0;
+    padding: 0;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    /* Items stretch to the tallest row so a landscape photo does not leave a
+       hole under it next to a tall one. */
+    align-items: stretch;
+  }
+
+  .photo-row__item {
+    margin: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .photo-row__frame {
+    margin: 0;
+    border-radius: var(--uah-radius);
+    overflow: hidden;
+    background: var(--uah-gray-100);
+    aspect-ratio: 4 / 3;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.10);
+    /* flex:1 lets the frame absorb the extra height of a taller sibling,
+       while aspect-ratio still sets the minimum height. */
+    flex: 1 1 auto;
+  }
+
+  /* A tall photo keeps its own ratio instead of being cropped, so a
+     vertical frame does not lose the people standing in it. */
+  .photo-row__item--tall .photo-row__frame {
+    aspect-ratio: 3 / 4;
+  }
+
+  /* Studio portraits are shot 2:3. Matching the frame to the source ratio
+     means nothing is cropped at all - cropping a head-and-shoulders portrait
+     would cut the head off. */
+  .photo-row__item--portrait .photo-row__frame {
+    aspect-ratio: 2 / 3;
+  }
+
+  .photo-row__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  /* A portrait is the source's own crop, so it should be shown whole. */
+  .photo-row__item--portrait .photo-row__frame img {
+    object-position: center 18%;
+  }
+
+  .photo-row__caption {
+    /* margin-top:auto pushes the caption to the bottom of the flex column,
+       so a landscape photo and a tall photo in the same row still have their
+       captions on a shared baseline. Without this the short photo's caption
+       floats up and leaves a hole underneath it. */
+    margin-top: auto;
+    padding-top: 0.7rem;
+    font-size: 0.88rem;
+    color: var(--uah-gray-500);
+    text-align: center;
+  }
+
+  /* Dark variant, for a band that sits between light sections. */
+  .photo-row--dark {
+    background: var(--uah-black);
+  }
+
+  .photo-row--dark .photo-row__head h2 {
+    color: var(--uah-white);
+  }
+
+  .photo-row--dark .photo-row__head p {
+    color: #CFCFCF;
+  }
+
+  .photo-row--dark .photo-row__caption {
+    color: #BFBFBF;
+  }
+
+  .photo-row--dark .photo-row__frame {
+    background: #111;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  }
+
+  @media (max-width: 720px) {
+    .photo-row { padding: 44px 0 40px; }
+  }
+</style>

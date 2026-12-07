@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WhereIAmToday from '../components/WhereIAmToday.astro';
 import BrandLockup from '../components/BrandLockup.astro';
+import PhotoRow from '../components/PhotoRow.astro';
 
 // Featured product types for the Phase 1 drop (hats, tees, sweatshirts).
 // No products are live yet, so each tile is a Coming Soon placeholder.
@@ -111,6 +112,32 @@ const featured = [
       </div>
     </div>
   </section>
+
+  <PhotoRow
+    heading="The Mark, Up Close"
+    lede="The U/99 cap on people who wear it every week."
+    tone="dark"
+    photos={[
+      {
+        src: '/images/products/lifestyle/black-cap-man.webp',
+        alt: 'Studio portrait of a man in a black Unda A Hundy trucker cap showing the white U over 99 mark',
+        caption: 'The U/99 trucker.',
+        portrait: true,
+      },
+      {
+        src: '/images/products/lifestyle/bw-cap-woman.webp',
+        alt: 'Studio portrait of a woman in a black Unda A Hundy cap showing the white U over 99 mark',
+        caption: 'Same mark. Different cap.',
+        portrait: true,
+      },
+      {
+        src: '/images/products/lifestyle/black-cap-shot.webp',
+        alt: 'Studio portrait of a man in a black Unda A Hundy cap and black hoodie',
+        caption: 'Built for the 7 AM cold.',
+        portrait: true,
+      },
+    ]}
+  />
 
   <section class="section--soft">
     <div class="container">
