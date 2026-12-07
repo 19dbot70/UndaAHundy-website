@@ -1,0 +1,115 @@
+---
+// CrewPhoto - the multi-cultural group shot, placed on a page.
+//
+// WHY THIS IS A COMPONENT AND NOT A ONE-OFF <img>
+//   The same frame can reasonably live on more than one page, and Daron
+//   asked to see placements before anything goes live. Keeping it in one
+//   component means a change to the copy, the crop, or the caption is one
+//   edit, not five.
+//
+// HONESTY NOTE ON THE IMAGE
+//   This frame is a LIFESTYLE MOCKUP, not a photograph of real customers.
+//   The source library calls it
+//   "66 - unda-a-hundy-signature-hat-diverse-lifestyle-mockup.png" and the
+//   public Gallery shows the same frame labelled "Signature hat, lifestyle
+//   mockup". Two independent visual checks of the zoomed caps and hands
+//   found AI-generation artifacts (simplified hands, waxy faces, fused
+//   club shafts, smeared background).
+//
+//   That matters for the caption. A caption that says "our members" or
+//   "the crew" would be making a false claim about real people. So the
+//   default caption describes the BRAND and the product, not the people
+//   as customers. If Daron ever replaces this with a real group photo,
+//   the caption prop is the only thing that needs to change.
+//
+// USAGE
+//   <CrewPhoto
+//     heading="The Club Is the Point"
+//     caption="Five golfers. Every color of cap. One reason to keep showing up."
+//   />
+//
+interface Props {
+  heading?: string;
+  caption?: string;
+  image?: string;
+  alt?: string;
+}
+
+const {
+  heading = 'The Club Is the Point',
+  caption = 'Five golfers. Every color of cap. One reason to keep showing up.',
+  image = '/images/community/crew-golden-hour.webp',
+  alt = 'Five golfers in Unda A Hundy caps, sweatshirts and jackets standing together on a golf course at golden hour',
+} = Astro.props;
+---
+
+<section class="crew-photo">
+  <div class="container">
+    <figure class="crew-photo__frame">
+      <img
+        src={image}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        width="1248"
+        height="832"
+      />
+    </figure>
+    <div class="crew-photo__text">
+      <h2>{heading}</h2>
+      <p>{caption}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .crew-photo {
+    padding: 64px 0 56px;
+    background: var(--uah-black);
+  }
+
+  .crew-photo__frame {
+    margin: 0 0 26px;
+    border-radius: var(--uah-radius);
+    overflow: hidden;
+    /* The frame is wider than tall, so a hard crop would cut people off.
+       object-fit: cover with a 21/9 ratio keeps every hat in shot. */
+    aspect-ratio: 21 / 9;
+    background: #0A0A0A;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  }
+
+  .crew-photo__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+    display: block;
+  }
+
+  .crew-photo__text {
+    max-width: 68ch;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .crew-photo__text h2 {
+    color: var(--uah-white);
+    margin-bottom: 8px;
+  }
+
+  .crew-photo__text p {
+    color: #E5E5E5;
+    margin: 0;
+  }
+
+  @media (max-width: 720px) {
+    .crew-photo { padding: 44px 0 40px; }
+
+    /* On a phone a 21/9 band is too short to hold five people, so the frame
+       goes back to the photo's own 3/2 ratio and scrolls less. */
+    .crew-photo__frame { aspect-ratio: 3 / 2; }
+
+    .crew-photo__frame img { object-position: center 30%; }
+  }
+</style>
