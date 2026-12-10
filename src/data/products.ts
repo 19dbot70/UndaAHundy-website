@@ -50,8 +50,8 @@ export const products: Product[] = [
     views: [
       {
         label: 'Front',
-        image: '/images/products/all-black-hat.webp',
-        alt: 'Unda A Hundy all black fitted cap',
+        image: '/images/products/6606-all-black-hat.webp',
+        alt: 'Unda A Hundy all black retro trucker hat',
       },
     ],
   },
@@ -62,8 +62,8 @@ export const products: Product[] = [
     views: [
       {
         label: 'Front',
-        image: '/images/products/black-white-cap.webp',
-        alt: 'Unda A Hundy black and white panel cap',
+        image: '/images/products/6606-black-white-cap.webp',
+        alt: 'Unda A Hundy black and white retro trucker hat',
       },
     ],
   },
