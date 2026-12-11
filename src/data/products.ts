@@ -99,7 +99,7 @@ export const products: Product[] = [
       fabric:
         '60% cotton / 40% polyester, or 74% polyester / 26% cotton. Composition varies by colourway and available stock.',
       construction:
-        'Black crown and front panels with a white mesh back. Structured six-panel with hard buckram front panels, flat Permacurv visor with matching undervisor, plastic snap closure.',
+        'Black and white colourway with a white mesh back. Structured six-panel with hard buckram front panels, flat Permacurv visor with matching undervisor, plastic snap closure.',
       fit: 'Mid-profile with a low-profile embroidery area. One size, adjustable.',
     },
     views: [
@@ -153,7 +153,7 @@ export const products: Product[] = [
       fabric: '100% ring-spun cotton',
       weight: '6.1 oz/yd sq (206.8 g/m sq)',
       construction:
-        'Garment-dyed and pre-shrunk, with a twill-tapped neck and shoulders. OEKO-TEX Standard 100 certified.',
+        'Garment-dyed and pre-shrunk, with a twill-taped neck and shoulders. OEKO-TEX Standard 100 certified.',
       fit: 'Unisex',
     },
     views: [
