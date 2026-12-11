@@ -35,10 +35,28 @@ export interface ProductView {
   alt: string;
 }
 
+export interface ProductDetails {
+  /** The blank the product is printed on. */
+  blank: string;
+  /** Fibre content, with percentages. */
+  fabric: string;
+  /** Weight, where the vendor publishes one. */
+  weight?: string;
+  /** Construction notes worth stating. */
+  construction?: string;
+  /** Fit and sizing. */
+  fit?: string;
+}
+
 export interface Product {
   name: string;
   category: 'Hats' | 'Tees' | 'Polos' | 'Sweatshirts';
+  /** One line on the card. */
   blurb: string;
+  /** The longer description, shown in the details disclosure. */
+  description: string;
+  /** Materials and construction. */
+  details: ProductDetails;
   views: ProductView[];
 }
 
@@ -47,6 +65,16 @@ export const products: Product[] = [
     name: 'All Black Hat',
     category: 'Hats',
     blurb: 'The one you reach for before the first tee.',
+    description:
+      'Structured and stiff-backed, so the U/99 sits straight instead of sliding around mid-round. A trucker that holds its shape and breathes.',
+    details: {
+      blank: 'Yupoong 6606 Retro Trucker',
+      fabric:
+        '60% cotton / 40% polyester, or 74% polyester / 26% cotton. Composition varies by colourway and available stock.',
+      construction:
+        'Structured six-panel with hard buckram front panels, flat Permacurv visor with matching undervisor, breathable mesh back, plastic snap closure.',
+      fit: 'Mid-profile with a low-profile embroidery area. One size, adjustable.',
+    },
     views: [
       {
         label: 'Front',
@@ -64,6 +92,16 @@ export const products: Product[] = [
     name: 'Black & White Cap',
     category: 'Hats',
     blurb: 'Clean contrast. Same quiet confidence.',
+    description:
+      'Black in front, white mesh behind. The same structured six-panel build as the all-black, so it holds its shape and the colour does the talking.',
+    details: {
+      blank: 'Yupoong 6606 Retro Trucker',
+      fabric:
+        '60% cotton / 40% polyester, or 74% polyester / 26% cotton. Composition varies by colourway and available stock.',
+      construction:
+        'Black crown and front panels with a white mesh back. Structured six-panel with hard buckram front panels, flat Permacurv visor with matching undervisor, plastic snap closure.',
+      fit: 'Mid-profile with a low-profile embroidery area. One size, adjustable.',
+    },
     views: [
       {
         label: 'Front',
@@ -81,6 +119,16 @@ export const products: Product[] = [
     name: 'Black Tee',
     category: 'Tees',
     blurb: 'Built for the walk from the car to the first shot.',
+    description:
+      'Garment-dyed, so it fades the way a good shirt should, and heavy enough to stay put through a long afternoon. U/99 on the chest.',
+    details: {
+      blank: 'Comfort Colors 1717 Unisex Heavyweight T-Shirt',
+      fabric: '100% ring-spun cotton',
+      weight: '6.1 oz/yd sq (206.8 g/m sq)',
+      construction:
+        'Garment-dyed and pre-shrunk, with a twill-taped neck and shoulders. OEKO-TEX Standard 100 certified.',
+      fit: 'Unisex',
+    },
     views: [
       {
         label: 'Front',
@@ -98,6 +146,16 @@ export const products: Product[] = [
     name: 'White Tee',
     category: 'Tees',
     blurb: 'Clean white. Clean mark. Nothing extra.',
+    description:
+      'Same heavyweight cotton as the black, dyed clean white. U/99 on the chest, road-to-99 across the shoulders.',
+    details: {
+      blank: 'Comfort Colors 1717 Unisex Heavyweight T-Shirt',
+      fabric: '100% ring-spun cotton',
+      weight: '6.1 oz/yd sq (206.8 g/m sq)',
+      construction:
+        'Garment-dyed and pre-shrunk, with a twill-tapped neck and shoulders. OEKO-TEX Standard 100 certified.',
+      fit: 'Unisex',
+    },
     views: [
       {
         label: 'Front',
@@ -115,6 +173,15 @@ export const products: Product[] = [
     name: 'Black Polo',
     category: 'Polos',
     blurb: 'For the range, the course, and the drive home.',
+    description:
+      'Pique knit with a collar that still looks right at the end of the day. Workwear build, clean enough for the clubhouse.',
+    details: {
+      blank: 'Port Authority K500',
+      fabric: '65% polyester / 35% cotton pique',
+      weight: '5.0 oz/yd sq',
+      construction: 'Side-seamed, with a ribbed collar and a three-button placket.',
+      fit: 'Relaxed, unisex',
+    },
     views: [
       {
         label: 'Front',
@@ -127,6 +194,15 @@ export const products: Product[] = [
     name: 'Grey Polo',
     category: 'Polos',
     blurb: 'Same cut. Lighter weight. Built for a warm day.',
+    description:
+      'The same pique knit and the same collar, in grey. Built for a warm day and a long drive home.',
+    details: {
+      blank: 'Port Authority K500',
+      fabric: '65% polyester / 35% cotton pique',
+      weight: '5.0 oz/yd sq',
+      construction: 'Side-seamed, with a ribbed collar and a three-button placket.',
+      fit: 'Relaxed, unisex',
+    },
     views: [
       {
         label: 'Front',
@@ -139,6 +215,15 @@ export const products: Product[] = [
     name: 'Black Sweatshirt',
     category: 'Sweatshirts',
     blurb: 'For the 7 AM cold that nobody else shows up for.',
+    description:
+      'Mid-weight fleece, smooth face, brushed inside. Pull it on when the 7 AM cold shows up, and leave it on through the round.',
+    details: {
+      blank: 'Lane Seven LS14004',
+      fabric: '80% cotton / 20% recycled polyester',
+      weight: '8.25 oz',
+      construction: 'Three-end fleece with ribbed cuffs and a ribbed waistband.',
+      fit: 'Unisex',
+    },
     views: [
       {
         label: 'Front',
@@ -151,6 +236,15 @@ export const products: Product[] = [
     name: 'White Sweatshirt',
     category: 'Sweatshirts',
     blurb: 'Heavyweight. Off-white. Built to last the season.',
+    description:
+      'Off-white fleece, same weight, same brushed interior. The one that ends up in the bag every single time.',
+    details: {
+      blank: 'Lane Seven LS14004',
+      fabric: '80% cotton / 20% recycled polyester',
+      weight: '8.25 oz',
+      construction: 'Three-end fleece with ribbed cuffs and a ribbed waistband.',
+      fit: 'Unisex',
+    },
     views: [
       {
         label: 'Front',
