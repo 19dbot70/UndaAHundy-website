@@ -283,11 +283,20 @@ export const products: Product[] = [
 ];
 
 /**
- * U/99 left-chest mark placement graphic. This is artwork, not a garment
- * photo, so it is shown on its own rather than inside the product grid.
+ * The U/99 mark, shown on its own.
+ *
+ * This used to be the full 'teaser' photo of the mark on a chest, but that
+ * photo is a shot of a long-sleeve performance garment - a blank that is not
+ * in the drop at all - so on a product page it read as a picture of THAT
+ * product instead of a picture of the mark. It also showed the mark stitched,
+ * while the tee and sweatshirt are printed.
+ *
+ * `u99-mark.webp` is the same mark cropped tight to the artwork. The crop box
+ * was measured, not eyeballed: the only near-white pixels in the source are
+ * the mark itself, bounded at 357,681 -> 480,783.
  */
 export const logoPlacement = {
-  image: '/images/products/u99-logo-chest.webp',
-  alt: 'U/99 logo placement on the left chest',
-  caption: 'The U/99 mark, left chest.',
+  image: '/images/products/u99-mark.webp',
+  alt: 'The U/99 mark',
+  caption: 'The U/99 mark.',
 };

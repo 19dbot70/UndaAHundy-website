@@ -36,9 +36,9 @@ const isPair = product.views.length > 1;
 // Same kind of piece, different colour or style.
 const siblings = products.filter((p) => p.category === product.category && p.slug !== product.slug);
 
-// A hat carries the mark on the front of the cap, so the chest placement
-// graphic would be wrong there. Every other piece wears it on the left chest.
-const showChestMark = product.category !== 'Hats';
+// A hat carries the mark on the front of the cap, and its own photos already
+// show it, so the mark graphic would be redundant there.
+const showMark = product.category !== 'Hats';
 ---
 
 <BaseLayout
@@ -100,15 +100,15 @@ const showChestMark = product.category !== 'Hats';
             <p class="pdp__description">{product.description}</p>
           </div>
 
-          {showChestMark && (
+          {showMark && (
             <figure class="pdp__mark">
               <img
                 src={logoPlacement.image}
                 alt={logoPlacement.alt}
                 loading="lazy"
                 decoding="async"
-                width="832"
-                height="1248"
+                width="350"
+                height="308"
               />
               <figcaption>{logoPlacement.caption}</figcaption>
             </figure>
