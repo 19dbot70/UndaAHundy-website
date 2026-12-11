@@ -53,6 +53,11 @@ export const products: Product[] = [
         image: '/images/products/6606-all-black-hat.webp',
         alt: 'Unda A Hundy all black retro trucker hat',
       },
+      {
+        label: 'Back',
+        image: '/images/products/6606-all-black-hat-back.webp',
+        alt: 'Unda A Hundy all black retro trucker hat, back view',
+      },
     ],
   },
   {
@@ -64,6 +69,11 @@ export const products: Product[] = [
         label: 'Front',
         image: '/images/products/6606-black-white-cap.webp',
         alt: 'Unda A Hundy black and white retro trucker hat',
+      },
+      {
+        label: 'Back',
+        image: '/images/products/6606-black-white-cap-back.webp',
+        alt: 'Unda A Hundy black and white retro trucker hat, back view',
       },
     ],
   },
