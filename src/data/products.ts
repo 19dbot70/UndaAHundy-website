@@ -50,7 +50,18 @@ export interface ProductDetails {
 
 export interface Product {
   name: string;
+  /** URL slug for the product detail page. */
+  slug: string;
   category: 'Hats' | 'Tees' | 'Polos' | 'Sweatshirts';
+  /**
+   * How the U/99 mark is applied to the blank.
+   *
+   * This follows the vendor routing settled 2026-12-11: hats and polos are
+   * ALWAYS embroidered, tees and sweatshirts are printed (DTF). Never swap a
+   * hat or polo to a print - that decision is permanent unless Daron says
+   * otherwise.
+   */
+  decoration: string;
   /** One line on the card. */
   blurb: string;
   /** The longer description, shown in the details disclosure. */
@@ -63,7 +74,9 @@ export interface Product {
 export const products: Product[] = [
   {
     name: 'All Black Hat',
+    slug: 'all-black-hat',
     category: 'Hats',
+    decoration: 'Embroidered',
     blurb: 'The one you reach for before the first tee.',
     description:
       'Structured and stiff-backed, so the U/99 sits straight instead of sliding around mid-round. A trucker that holds its shape and breathes.',
@@ -90,7 +103,9 @@ export const products: Product[] = [
   },
   {
     name: 'Black & White Cap',
+    slug: 'black-white-cap',
     category: 'Hats',
+    decoration: 'Embroidered',
     blurb: 'Clean contrast. Same quiet confidence.',
     description:
       'Black in front, white mesh behind. The same structured six-panel build as the all-black, so it holds its shape and the colour does the talking.',
@@ -117,7 +132,9 @@ export const products: Product[] = [
   },
   {
     name: 'Black Tee',
+    slug: 'black-tee',
     category: 'Tees',
+    decoration: 'Printed',
     blurb: 'Built for the walk from the car to the first shot.',
     description:
       'Garment-dyed, so it fades the way a good shirt should, and heavy enough to stay put through a long afternoon. U/99 on the chest.',
@@ -144,7 +161,9 @@ export const products: Product[] = [
   },
   {
     name: 'White Tee',
+    slug: 'white-tee',
     category: 'Tees',
+    decoration: 'Printed',
     blurb: 'Clean white. Clean mark. Nothing extra.',
     description:
       'Same heavyweight cotton as the black, dyed clean white. U/99 on the chest, road-to-99 across the shoulders.',
@@ -171,7 +190,9 @@ export const products: Product[] = [
   },
   {
     name: 'Black Polo',
+    slug: 'black-polo',
     category: 'Polos',
+    decoration: 'Embroidered',
     blurb: 'For the range, the course, and the drive home.',
     description:
       'Pique knit with a collar that still looks right at the end of the day. Workwear build, clean enough for the clubhouse.',
@@ -192,7 +213,9 @@ export const products: Product[] = [
   },
   {
     name: 'Grey Polo',
+    slug: 'grey-polo',
     category: 'Polos',
+    decoration: 'Embroidered',
     blurb: 'Same cut. Lighter weight. Built for a warm day.',
     description:
       'The same pique knit and the same collar, in grey. Built for a warm day and a long drive home.',
@@ -213,7 +236,9 @@ export const products: Product[] = [
   },
   {
     name: 'Black Sweatshirt',
+    slug: 'black-sweatshirt',
     category: 'Sweatshirts',
+    decoration: 'Printed',
     blurb: 'For the 7 AM cold that nobody else shows up for.',
     description:
       'Mid-weight fleece, smooth face, brushed inside. Pull it on when the 7 AM cold shows up, and leave it on through the round.',
@@ -234,7 +259,9 @@ export const products: Product[] = [
   },
   {
     name: 'White Sweatshirt',
+    slug: 'white-sweatshirt',
     category: 'Sweatshirts',
+    decoration: 'Printed',
     blurb: 'Heavyweight. Off-white. Built to last the season.',
     description:
       'Off-white fleece, same weight, same brushed interior. The one that ends up in the bag every single time.',

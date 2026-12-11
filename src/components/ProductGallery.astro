@@ -63,7 +63,9 @@ const catalog = products.map((p) => ({
           </div>
           <div class="product-card__body">
             <span class="product-card__category">{p.category}</span>
-            <h3 class="product-card__name">{p.name}</h3>
+            <h3 class="product-card__name">
+              <a href={`/apparel/${p.slug}`}>{p.name}</a>
+            </h3>
             <p class="product-card__blurb">{p.blurb}</p>
             <details class="product-card__details">
               <summary>Details</summary>
@@ -77,6 +79,9 @@ const catalog = products.map((p) => ({
                 ))}
               </dl>
             </details>
+            <a class="product-card__link" href={`/apparel/${p.slug}`}>
+              Full details
+            </a>
             <span class="card-status">Coming Soon</span>
           </div>
         </li>

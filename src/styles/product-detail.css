@@ -1,0 +1,181 @@
+
+/* ---------- Product detail page ---------- */
+/* Two columns on desktop: the garment on the left, the specs on the right.
+   On a phone it stacks, media first, because the photo is what people look
+   for first. */
+.pdp { padding: 44px 0 72px; }
+.pdp__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--uah-gray-500);
+  margin-bottom: 28px;
+}
+.pdp__crumbs a { color: var(--uah-gray-700); }
+.pdp__crumbs a:hover { color: var(--uah-gold); }
+.pdp__crumb-current { color: var(--uah-gray-500); }
+.pdp__head { max-width: 720px; margin-bottom: 36px; }
+.pdp__category {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--uah-gray-500);
+  margin-bottom: 8px;
+}
+.pdp__title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--uah-black);
+  margin-bottom: 10px;
+}
+.pdp__blurb {
+  font-size: 1.1rem;
+  color: #3A3A3A;
+  margin: 0 0 20px;
+}
+.pdp__status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.pdp__status {
+  display: inline-block;
+  border: 1px solid var(--uah-gold);
+  color: var(--uah-gold);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pdp__status-note {
+  font-size: 0.88rem;
+  color: var(--uah-gray-500);
+}
+.pdp__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 44px;
+  align-items: start;
+}
+.pdp__media {
+  background: var(--uah-gray-300);
+  padding: 22px;
+  border-radius: var(--uah-radius);
+  display: grid;
+  gap: 14px;
+}
+.pdp__media--pair {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+.pdp__shot { margin: 0; }
+.pdp__shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.28));
+}
+.pdp__shot figcaption {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--uah-gray-700);
+}
+.pdp__body { display: grid; gap: 22px; }
+.pdp__panel {
+  background: #FAFAFA;
+  border: 1px solid #E5E5E5;
+  border-top: 4px solid var(--uah-gold);
+  border-radius: var(--uah-radius);
+  padding: 24px 26px 26px;
+}
+.pdp__panel h2 {
+  font-size: 1.25rem;
+  color: var(--uah-black);
+  margin-bottom: 14px;
+}
+.pdp__panel .product-specs { font-size: 0.88rem; }
+.pdp__panel .product-specs__row { padding: 7px 0; }
+.pdp__description {
+  color: #3A3A3A;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0;
+}
+.pdp__mark { margin: 0; text-align: center; }
+.pdp__mark img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  border-radius: var(--uah-radius);
+  background: var(--uah-gray-700);
+  border: 1px solid #E5E5E5;
+  margin: 0 auto 10px;
+}
+.pdp__mark figcaption {
+  font-size: 0.82rem;
+  color: var(--uah-gray-500);
+}
+.pdp__more { margin-top: 72px; }
+.pdp__more-title {
+  text-align: center;
+  margin-bottom: 28px;
+  color: var(--uah-black);
+}
+.pdp__more-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.pdp__more-card { background: #FAFAFA; border: 1px solid #E5E5E5; border-radius: var(--uah-radius); overflow: hidden; }
+.pdp__more-card a { display: block; padding: 16px 18px 20px; color: inherit; }
+.pdp__more-card a:hover { color: inherit; }
+.pdp__more-media {
+  display: block;
+  background: var(--uah-gray-300);
+  border-radius: var(--uah-radius);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.pdp__more-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.28));
+}
+.pdp__more-name {
+  display: block;
+  font-family: var(--uah-font-display);
+  font-size: 1.15rem;
+  color: var(--uah-black);
+  margin-bottom: 4px;
+}
+.pdp__more-blurb { display: block; font-size: 0.86rem; color: #4A4A4A; }
+
+@media (max-width: 900px) {
+  .pdp__layout { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 720px) {
+  .pdp { padding: 28px 0 56px; }
+  .pdp__crumbs { margin-bottom: 20px; font-size: 0.66rem; gap: 6px; }
+  .pdp__head { margin-bottom: 28px; }
+  .pdp__media { padding: 16px; }
+  .pdp__media--pair { grid-template-columns: 1fr; }
+  .pdp__panel { padding: 20px 18px 22px; }
+}

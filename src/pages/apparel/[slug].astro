@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/product-detail.css';
+import { products, logoPlacement, type Product } from '../../data/products';
+
+// One static page per product.
+//
+// The catalog in src/data/products.ts is the single source of truth, so a
+// detail page can never drift from the card that links to it. Adding a
+// product to the catalog adds its page here automatically.
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+
+const specRows = [
+  { label: 'Blank', value: product.details.blank },
+  { label: 'Fabric', value: product.details.fabric },
+  ...(product.details.weight ? [{ label: 'Weight', value: product.details.weight }] : []),
+  ...(product.details.construction ? [{ label: 'Build', value: product.details.construction }] : []),
+  ...(product.details.fit ? [{ label: 'Fit', value: product.details.fit }] : []),
+  { label: 'Decoration', value: product.decoration },
+];
+
+// A tee is shot front and back, so its two views sit side by side.
+const isPair = product.views.length > 1;
+
+// Same kind of piece, different colour or style.
+const siblings = products.filter((p) => p.category === product.category && p.slug !== product.slug);
+
+// A hat carries the mark on the front of the cap, so the chest placement
+// graphic would be wrong there. Every other piece wears it on the left chest.
+const showChestMark = product.category !== 'Hats';
+---
+
+<BaseLayout
+  title={`${product.name} — Unda A Hundy`}
+  description={`${product.blurb} ${product.details.blank}, ${product.details.fabric}. Part of the Unda A Hundy first drop.`}
+>
+  <section class="pdp">
+    <div class="container">
+      <nav class="pdp__crumbs" aria-label="Breadcrumb">
+        <a href="/apparel">Apparel</a>
+        <span aria-hidden="true">/</span>
+        <span>${product.category}</span>
+        <span aria-hidden="true">/</span>
+        <span class="pdp__crumb-current">${product.name}</span>
+      </nav>
+
+      <div class="pdp__head">
+        <span class="pdp__category">${product.category}</span>
+        <h1 class="pdp__title">${product.name}</h1>
+        <p class="pdp__blurb">${product.blurb}</p>
+        <div class="pdp__status-row">
+          <span class="pdp__status">Coming Soon</span>
+          <span class="pdp__status-note">Sizes, pricing, and launch dates land with the drop.</span>
+        </div>
+      </div>
+
+      <div class="pdp__layout">
+        <div class:list={['pdp__media', isPair && 'pdp__media--pair']}>
+          {product.views.map((v) => (
+            <figure class="pdp__shot">
+              <img
+                src={v.image}
+                alt={v.alt}
+                loading="eager"
+                decoding="async"
+                width="982"
+                height="1276"
+              />
+              {isPair && <figcaption>{v.label}</figcaption>}
+            </figure>
+          ))}
+        </div>
+
+        <div class="pdp__body">
+          <div class="pdp__panel">
+            <h2>The Details</h2>
+            <dl class="product-specs">
+              {specRows.map((s) => (
+                <div class="product-specs__row" key={s.label}>
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div class="pdp__panel">
+            <h2>About This Piece</h2>
+            <p class="pdp__description">{product.description}</p>
+          </div>
+
+          {showChestMark && (
+            <figure class="pdp__mark">
+              <img
+                src={logoPlacement.image}
+                alt={logoPlacement.alt}
+                loading="lazy"
+                decoding="async"
+                width="832"
+                height="1248"
+              />
+              <figcaption>{logoPlacement.caption}</figcaption>
+            </figure>
+          )}
+
+          <div class="btn-row">
+            <a
+              class="btn btn--primary"
+              href="mailto:hello@undaahundy.com?subject=Put%20me%20on%20the%20UAH%20list"
+            >
+              Get on the list
+            </a>
+            <a class="btn btn--ghost" href="/apparel">See all apparel</a>
+          </div>
+        </div>
+      </div>
+
+      {siblings.length > 0 && (
+        <div class="pdp__more">
+          <h2 class="pdp__more-title">More {product.category.toLowerCase()}</h2>
+          <ul class="pdp__more-grid" role="list">
+            {siblings.map((p) => (
+              <li class="pdp__more-card">
+                <a href={`/apparel/${p.slug}`}>
+                  <span class="pdp__more-media">
+                    <img
+                      src={p.views[0].image}
+                      alt={p.views[0].alt}
+                      loading="lazy"
+                      decoding="async"
+                      width="982"
+                      height="1276"
+                    />
+                  </span>
+                  <span class="pdp__more-name">{p.name}</span>
+                  <span class="pdp__more-blurb">{p.blurb}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="container">
+      <h2>Get the first drop.</h2>
+      <p>
+        Join the list for first access to the Break 100 Club launch, plus
+        behind-the-scenes content from the Road to 99.
+      </p>
+      <div class="btn-row" style="justify-content: center;">
+        <a
+          class="btn btn--primary"
+          href="mailto:hello@undaahundy.com?subject=Put%20me%20on%20the%20UAH%20list"
+        >
+          Join the list
+        </a>
+        <a class="btn btn--ghost" href="/apparel">Back to apparel</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
