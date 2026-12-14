@@ -27,6 +27,10 @@ interface Photo {
   caption: string;
   tall?: boolean;
   portrait?: boolean;
+  /** A 1:1 frame, for a square source. */
+  square?: boolean;
+  /** Show the source WHOLE instead of cropping it to fill the frame. */
+  contain?: boolean;
 }
 
 interface Props {
@@ -36,6 +40,8 @@ interface Props {
   tone?: 'light' | 'dark';
   /** Optional anchor id, so a band can be linked to directly. */
   id?: string;
+  /** Let each item keep its own height instead of stretching to the tallest. */
+  staggered?: boolean;
 }
 
 const {
@@ -44,6 +50,7 @@ const {
   photos,
   tone = 'light',
   id,
+  staggered = false,
 } = Astro.props;
 ---
 
@@ -53,12 +60,14 @@ const {
       <h2>{heading}</h2>
       <p>{lede}</p>
     </div>
-    <ul class="photo-row__grid" role="list">
+    <ul class:list={['photo-row__grid', staggered && 'photo-row__grid--staggered']} role="list">
       {photos.map((p) => (
         <li class:list={[
           'photo-row__item',
           p.tall && 'photo-row__item--tall',
           p.portrait && 'photo-row__item--portrait',
+          p.square && 'photo-row__item--square',
+          p.contain && 'photo-row__item--contain',
         ]}>
           <figure class="photo-row__frame">
             <img
@@ -137,6 +146,25 @@ const {
      would cut the head off. */
   .photo-row__item--portrait .photo-row__frame {
     aspect-ratio: 2 / 3;
+  }
+
+  /* A square source - a screenshot, a scorecard - keeps its own ratio. */
+  .photo-row__item--square .photo-row__frame {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Some sources must be shown WHOLE. object-fit: cover shaves the edges
+     off a screenshot, and a scorecard without its edges is not a scorecard.
+     Contain shows all of it and letterboxes the remainder. */
+  .photo-row__item--contain .photo-row__frame img {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  /* A staggered row lets every item keep its own height, so a landscape photo
+     beside a portrait one is not stretched and cropped to match it. */
+  .photo-row__grid--staggered {
+    align-items: start;
   }
 
   .photo-row__frame img {
