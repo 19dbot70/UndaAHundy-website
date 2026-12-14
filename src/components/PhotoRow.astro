@@ -34,6 +34,8 @@ interface Props {
   lede?: string;
   photos: Photo[];
   tone?: 'light' | 'dark';
+  /** Optional anchor id, so a band can be linked to directly. */
+  id?: string;
 }
 
 const {
@@ -41,10 +43,11 @@ const {
   lede = 'Real rounds. Real clothes. The part everybody sees.',
   photos,
   tone = 'light',
+  id,
 } = Astro.props;
 ---
 
-<section class:list={['photo-row', tone === 'dark' && 'photo-row--dark']}>
+<section class:list={['photo-row', tone === 'dark' && 'photo-row--dark']} id={id}>
   <div class="container">
     <div class="photo-row__head">
       <h2>{heading}</h2>

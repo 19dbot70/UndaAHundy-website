@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductGallery from '../components/ProductGallery.astro';
 import SignupForm from '../components/SignupForm.astro';
+import PhotoRow from '../components/PhotoRow.astro';
 // Apparel - core commerce page (IA v1: /apparel/ = collections + products).
 // Copy source: ../../copy-draft-pages-v1.md section 3.
 // No products are live yet, so collections render as Coming Soon. There are no
@@ -66,6 +67,26 @@ const wearIt = ['On the course', 'At the driving range', 'In the clubhouse', 'Ar
   </section>
 
   <ProductGallery />
+
+  <PhotoRow
+    id="on-the-course"
+    heading="Out on the Course"
+    lede="Real rounds. Real clothes. The part everybody sees."
+    photos={[
+      {
+        src: '/images/lifestyle/daron-on-the-tee.webp',
+        alt: 'Daron Walker on a golf course, standing over a ball with a club, wearing a black Unda A Hundy cap',
+        caption: 'Daron Walker. Where the Road to 99 starts.',
+        portrait: true,
+      },
+      {
+        src: '/images/lifestyle/course-tee-trio.webp',
+        alt: 'A golfer walking off the green in an Unda A Hundy cap, with two more golfers and a cart behind',
+        caption: 'Walking off the tee box, still talking about the last one.',
+        tall: true,
+      },
+    ]}
+  />
 
   <section class="section--soft" id="collections">
     <div class="container">
