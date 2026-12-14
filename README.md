@@ -29,7 +29,7 @@ site/
 
 ## Brand
 
-- **Colors:** Black (`#0A0A0A`) / Gold (`#F5C518`) / White (`#FFFFFF`)
+- **Colors:** Black (`#0A0A0A`) / Champagne Gold (`#C5A059`) / White (`#FFFFFF`)
 - **Logo:** `public/logo.svg` (gold U / underscore / 99 on black, Arial Black)
 - **Favicon:** `public/favicon.svg` (compact brand mark)
 - **Display font:** Bebas Neue (free via Google Fonts)

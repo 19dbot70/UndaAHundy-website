@@ -1,7 +1,7 @@
 /* Unda A Hundy — interior page styles
  * Companion to global.css. Covers the page patterns added for the
  * About / Apparel / Road to 99 / Break 100 Club / Contact pages.
- * Brand: Black / Gold (#F5C518) / White.
+ * Brand: Black / Champagne Gold (#C5A059) / White.
  */
 
 /* ---------- Interior page hero ---------- */
@@ -24,7 +24,7 @@
   font-size: 0.85rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--uah-gold);
+  color: var(--uah-gold-text);
   margin-bottom: 16px;
 }
 
@@ -96,7 +96,7 @@
   display: inline-block;
   margin-top: 16px;
   border: 1px solid var(--uah-gold);
-  color: var(--uah-gold);
+  color: var(--uah-gold-text);
   border-radius: 999px;
   padding: 4px 12px;
   font-size: 0.7rem;
@@ -152,7 +152,7 @@
 .form-field input:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: var(--uah-gold);
+  border-color: var(--uah-gold-hover);
 }
 .form-field textarea { min-height: 150px; resize: vertical; }
 .form-note {
@@ -280,7 +280,7 @@
   margin-bottom: 6px;
 }
 .product-card__name a { color: var(--uah-black); }
-.product-card__name a:hover { color: var(--uah-gold); }
+.product-card__name a:hover { color: var(--uah-gold-hover); }
 .product-card__link {
   display: block;
   width: fit-content;
@@ -293,7 +293,7 @@
   padding-bottom: 2px;
   margin-bottom: 12px;
 }
-.product-card__link:hover { color: var(--uah-gold); }
+.product-card__link:hover { color: var(--uah-gold-hover); }
 .product-card__blurb {
   color: #4A4A4A;
   font-size: 0.92rem;
@@ -318,7 +318,7 @@
 }
 .product-card__details > summary::after {
   content: ' +';
-  color: var(--uah-gold);
+  color: var(--uah-gold-text);
 }
 .product-card__details[open] > summary::after {
   content: ' -';
@@ -395,7 +395,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.footer-nav a:hover { color: var(--uah-gold); }
+.footer-nav a:hover { color: var(--uah-gold-hover); }
 
 /* ---------- Mobile nav (IA v1 mitigation: hamburger menu) ---------- */
 .nav-toggle { display: none; }
@@ -492,7 +492,7 @@
   background: #fff;
 }
 .form--inline input[type='email']:focus {
-  outline: 2px solid var(--uah-gold);
+  outline: 2px solid var(--uah-gold-hover);
   outline-offset: 1px;
 }
 
@@ -518,8 +518,8 @@
   color: var(--uah-gray-700);
 }
 .product-gallery__jump a:hover {
-  border-color: var(--uah-gold);
-  color: var(--uah-gold);
+  border-color: var(--uah-gold-hover);
+  color: var(--uah-gold-hover);
 }
 
 /* The drop reads as four ranges rather than one long list. */
@@ -629,7 +629,7 @@
   text-transform: uppercase;
   color: var(--uah-gray-500);
 }
-.collection-card__meta:hover { color: var(--uah-gold); }
+.collection-card__meta:hover { color: var(--uah-gold-hover); }
 .collection-card__foot .card-status { margin-top: 0; }
 
 @media (max-width: 560px) {

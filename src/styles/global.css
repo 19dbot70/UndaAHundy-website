@@ -1,5 +1,10 @@
 /* Unda A Hundy — global styles
- * Brand: Black / Gold (#F5C518) / White
+ * Brand: Black / Champagne Gold (#C5A059) / White
+ *   --uah-gold       Champagne Gold  accent surfaces, borders, dividers, icons, badges,
+ *                                 and gold TEXT on a black background (8.55:1).
+ *   --uah-gold-hover Antique Gold    hover states and focus rings (3.38:1 on white).
+ *   --uah-gold-text  Dark Gold       gold TEXT on a white background (5.28:1).
+ *                                 Champagne on white is only 2.46:1 and fails AA.
  * Voice: progress, not perfection. Built for the everyday golfer.
  */
 
@@ -9,8 +14,14 @@ html, body { margin: 0; padding: 0; }
 
 :root {
   --uah-black: #000000;
-  --uah-gold: #F5C518;
-  --uah-gold-soft: #FFD84D;
+  /* Champagne Gold - the accent. Surfaces, borders, dividers, icons, badges,
+     and gold text on a black background. */
+  --uah-gold: #C5A059;
+  /* Antique Gold - hover states and focus rings. */
+  --uah-gold-hover: #A88746;
+  /* Dark Gold - gold TEXT on a white background, so small text stays readable.
+     Champagne on white is 2.46:1 and fails AA; this is 5.28:1. */
+  --uah-gold-text: #85672F;
   --uah-white: #FFFFFF;
   --uah-gray-100: #F4F4F4;
   --uah-gray-300: #C9C9C9;
@@ -49,11 +60,11 @@ main {
 img, svg { max-width: 100%; height: auto; display: block; }
 
 a {
-  color: var(--uah-gold);
+  color: var(--uah-gold-text);
   text-decoration: none;
   transition: color 0.15s ease;
 }
-a:hover { color: var(--uah-gold-soft); }
+a:hover { color: var(--uah-gold-hover); }
 
 h1, h2, h3, h4 {
   font-family: var(--uah-font-display);
@@ -97,8 +108,8 @@ p { margin: 0 0 1em 0; }
   border-color: var(--uah-gold);
 }
 .btn--primary:hover {
-  background: var(--uah-gold-soft);
-  border-color: var(--uah-gold-soft);
+  background: var(--uah-gold-hover);
+  border-color: var(--uah-gold-hover);
   color: var(--uah-black);
   transform: translateY(-1px);
 }
@@ -194,11 +205,11 @@ section.tight { padding: 48px 0; }
   transition: transform 0.15s ease, background 0.15s ease;
 }
 .site-header .header-cta:hover {
-  background: var(--uah-gold-soft);
+  background: var(--uah-gold-hover);
   color: var(--uah-black);
   transform: translateY(-1px);
 }
-.site-header nav a:hover { color: var(--uah-gold); }
+.site-header nav a:hover { color: var(--uah-gold-hover); }
 
 .site-footer {
   background: var(--uah-white);
@@ -210,7 +221,7 @@ section.tight { padding: 48px 0; }
   font-family: var(--uah-font-display);
   font-size: 1.6rem;
   letter-spacing: 0.06em;
-  color: var(--uah-gold);
+  color: var(--uah-gold-text);
   text-align: center;
   margin: 0 0 24px;
   text-transform: uppercase;
@@ -233,7 +244,7 @@ section.tight { padding: 48px 0; }
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.site-footer .social a:hover { color: var(--uah-gold); }
+.site-footer .social a:hover { color: var(--uah-gold-hover); }
 
 /* Hero */
 .hero {
@@ -278,7 +289,7 @@ section.tight { padding: 48px 0; }
 }
 .hero .pill {
   border: 1px solid var(--uah-gold);
-  color: var(--uah-gold);
+  color: var(--uah-gold-text);
   padding: 8px 16px;
   border-radius: 999px;
   font-size: 0.85rem;
@@ -336,7 +347,7 @@ section.tight { padding: 48px 0; }
   font-size: 0.85rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--uah-gold);
+  color: var(--uah-gold-text);
   margin-bottom: 16px;
 }
 .founder h2 {
@@ -353,7 +364,7 @@ section.tight { padding: 48px 0; }
   font-family: var(--uah-font-display);
   font-size: 1.1rem;
   letter-spacing: 0.06em;
-  color: var(--uah-gold);
+  color: var(--uah-gold-text);
   margin-top: 24px;
   text-transform: uppercase;
 }
@@ -370,7 +381,7 @@ section.tight { padding: 48px 0; }
 }
 .stats-card h3 {
   margin-bottom: 16px;
-  color: var(--uah-gold);
+  color: var(--uah-gold-text);
   font-family: var(--uah-font-display);
   font-size: 1.1rem;
   letter-spacing: 0.08em;
@@ -400,7 +411,7 @@ section.tight { padding: 48px 0; }
 .coming-soon-banner {
   display: inline-block;
   border: 2px solid var(--uah-gold);
-  color: var(--uah-gold);
+  color: var(--uah-gold-text);
   padding: 6px 16px;
   border-radius: 999px;
   font-family: var(--uah-font-display);
@@ -408,7 +419,7 @@ section.tight { padding: 48px 0; }
   letter-spacing: 0.16em;
   text-transform: uppercase;
   margin-bottom: 32px;
-  background: rgba(245, 197, 24, 0.05);
+  background: rgba(197, 160, 89, 0.10);
 }
 
 /* Final CTA — dark accent section */

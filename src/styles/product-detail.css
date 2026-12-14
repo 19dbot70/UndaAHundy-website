@@ -17,7 +17,7 @@
   margin-bottom: 28px;
 }
 .pdp__crumbs a { color: var(--uah-gray-700); }
-.pdp__crumbs a:hover { color: var(--uah-gold); }
+.pdp__crumbs a:hover { color: var(--uah-gold-hover); }
 .pdp__crumb-current { color: var(--uah-gray-500); }
 .pdp__head { max-width: 720px; margin-bottom: 36px; }
 .pdp__category {
@@ -48,7 +48,7 @@
 .pdp__status {
   display: inline-block;
   border: 1px solid var(--uah-gold);
-  color: var(--uah-gold);
+  color: var(--uah-gold-text);
   border-radius: 999px;
   padding: 5px 14px;
   font-size: 0.68rem;
