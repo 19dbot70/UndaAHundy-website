@@ -84,8 +84,8 @@ export interface Product {
 
 export const products: Product[] = [
   {
-    name: 'U/99 All Black Hat',
-    slug: 'u99-all-black-hat',
+    name: 'U/99 Signature Trucker — Midnight',
+    slug: 'u99-signature-trucker-midnight',
     category: 'Hats',
     decoration: 'Embroidered',
     blurb: 'The one you reach for before the first tee.',
@@ -125,8 +125,8 @@ export const products: Product[] = [
     ],
   },
   {
-    name: 'U/99 Black & White Cap',
-    slug: 'u99-black-white-cap',
+    name: 'U/99 Contrast Trucker',
+    slug: 'u99-contrast-trucker',
     category: 'Hats',
     decoration: 'Embroidered',
     blurb: 'Clean contrast. Same quiet confidence.',
@@ -166,8 +166,8 @@ export const products: Product[] = [
     ],
   },
   {
-    name: 'U/99 Black Tee',
-    slug: 'u99-black-tee',
+    name: 'Break 100 Essential Tee — Black',
+    slug: 'break-100-essential-tee-black',
     category: 'Tees',
     decoration: 'Printed',
     blurb: 'Built for the walk from the car to the first shot.',
@@ -200,8 +200,8 @@ export const products: Product[] = [
     ],
   },
   {
-    name: 'U/99 White Tee',
-    slug: 'u99-white-tee',
+    name: 'Break 100 Essential Tee — White',
+    slug: 'break-100-essential-tee-white',
     category: 'Tees',
     decoration: 'Printed',
     blurb: 'Clean white. Clean mark. Nothing extra.',
@@ -234,8 +234,8 @@ export const products: Product[] = [
     ],
   },
   {
-    name: 'U/99 Black Polo',
-    slug: 'u99-black-polo',
+    name: 'U/99 Signature Polo — Midnight',
+    slug: 'u99-signature-polo-midnight',
     category: 'Polos',
     decoration: 'Embroidered',
     blurb: 'For the range, the course, and the drive home.',
@@ -260,13 +260,13 @@ export const products: Product[] = [
     ],
   },
   {
-    name: 'U/99 Grey Polo',
-    slug: 'u99-grey-polo',
+    name: 'U/99 Signature Polo — Graphite',
+    slug: 'u99-signature-polo-graphite',
     category: 'Polos',
     decoration: 'Embroidered',
     blurb: 'Same cut. Lighter weight. Built for a warm day.',
     description:
-      'The same pique knit and the same collar, in grey. Built for a warm day and a long drive home.',
+      'The same pique knit and the same collar, in graphite. Built for a warm day and a long drive home.',
     details: {
       blank: 'Port Authority K500',
       fabric: '65% polyester / 35% cotton pique',
@@ -278,16 +278,16 @@ export const products: Product[] = [
     views: [
       {
         label: 'Front',
-        image: '/images/products/u99-grey-polo.webp',
+        image: '/images/products/u99-signature-polo-graphite.webp',
         width: 982,
         height: 1116,
-        alt: 'Unda A Hundy grey polo shirt',
+        alt: 'Unda A Hundy graphite polo shirt',
       },
     ],
   },
   {
-    name: 'U/99 Black Sweatshirt',
-    slug: 'u99-black-sweatshirt',
+    name: 'U/99 Heritage Crewneck — Black',
+    slug: 'u99-heritage-crewneck-black',
     category: 'Sweatshirts',
     decoration: 'Printed',
     blurb: 'For the 7 AM cold that nobody else shows up for.',
@@ -312,8 +312,8 @@ export const products: Product[] = [
     ],
   },
   {
-    name: 'U/99 White Sweatshirt',
-    slug: 'u99-white-sweatshirt',
+    name: 'U/99 Heritage Crewneck — White',
+    slug: 'u99-heritage-crewneck-white',
     category: 'Sweatshirts',
     decoration: 'Printed',
     blurb: 'Heavyweight. Off-white. Built to last the season.',

@@ -58,48 +58,91 @@
 
 [[redirects]]
   from = "/apparel/all-black-hat"
-  to = "/apparel/u99-all-black-hat"
+  to = "/apparel/u99-signature-trucker-midnight"
   status = 301
   force = true
 
 [[redirects]]
   from = "/apparel/black-white-cap"
-  to = "/apparel/u99-black-white-cap"
+  to = "/apparel/u99-contrast-trucker"
   status = 301
   force = true
 
 [[redirects]]
   from = "/apparel/black-tee"
-  to = "/apparel/u99-black-tee"
+  to = "/apparel/break-100-essential-tee-black"
   status = 301
   force = true
 
 [[redirects]]
   from = "/apparel/white-tee"
-  to = "/apparel/u99-white-tee"
+  to = "/apparel/break-100-essential-tee-white"
   status = 301
   force = true
 
 [[redirects]]
   from = "/apparel/black-polo"
-  to = "/apparel/u99-black-polo"
+  to = "/apparel/u99-signature-polo-midnight"
   status = 301
   force = true
 
 [[redirects]]
   from = "/apparel/grey-polo"
-  to = "/apparel/u99-grey-polo"
+  to = "/apparel/u99-signature-polo-graphite"
   status = 301
   force = true
 
 [[redirects]]
   from = "/apparel/black-sweatshirt"
-  to = "/apparel/u99-black-sweatshirt"
+  to = "/apparel/u99-heritage-crewneck-black"
   status = 301
   force = true
 
 [[redirects]]
   from = "/apparel/white-sweatshirt"
-  to = "/apparel/u99-white-sweatshirt"
+  to = "/apparel/u99-heritage-crewneck-white"
+  status = 301
+  force = true
+# Commit 4: the product names are Daron own strings now. The intermediate
+# u99-* slugs 301 straight to the final slugs, so no URL ever hops twice.
+
+[[redirects]]
+  from = "/apparel/u99-all-black-hat"
+  to = "/apparel/u99-signature-trucker-midnight"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/apparel/u99-black-white-cap"
+  to = "/apparel/u99-contrast-trucker"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/apparel/u99-black-tee"
+  to = "/apparel/break-100-essential-tee-black"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/apparel/u99-white-tee"
+  to = "/apparel/break-100-essential-tee-white"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/apparel/u99-black-polo"
+  to = "/apparel/u99-signature-polo-midnight"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/apparel/u99-grey-polo"
+  to = "/apparel/u99-signature-polo-graphite"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/apparel/u99-black-sweatshirt"
+  to = "/apparel/u99-heritage-crewneck-black"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/apparel/u99-white-sweatshirt"
+  to = "/apparel/u99-heritage-crewneck-white"
   status = 301
   force = true
