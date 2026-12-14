@@ -13,18 +13,19 @@ import { products, logoPlacement } from '../data/products';
 //
 // A tee has TWO views of the SAME garment, so its card shows both images
 // side by side with Front / Back labels rather than splitting it into two
-// separate products.
+// separate products. A hat has three: front, back, and a three-quarter
+// angle that shows the mesh and the curved brim.
 //
-// The pair flag is precomputed here rather than written as `p.views.length > 1`
-// in the template: a bare `>` inside a template expression breaks Astro's
-// parser (it fails the build with "Expected \">\" but found \"class\"").
+// The views carry their own pixel width and height because every cutout is
+// trimmed to its own garment, so a single hard-coded size would be wrong for
+// at least one of them.
 //
 // The data lives in src/data/products.ts so the homepage teaser can reuse it.
 // ---
 
 const catalog = products.map((p) => ({
   ...p,
-  isPair: p.views.length > 1,
+  isMulti: p.views.length !== 1,
   specRows: [
     { label: 'Fabric', value: p.details.fabric },
     ...(p.details.weight ? [{ label: 'Weight', value: p.details.weight }] : []),
@@ -33,6 +34,18 @@ const catalog = products.map((p) => ({
     ...(p.details.care ? [{ label: 'Care', value: p.details.care }] : []),
   ],
 }));
+
+// Group the drop by category so the grid scans as a range, not a list.
+// The category order is fixed here on purpose - it is the running order of
+// the drop: caps first, then the layers.
+const categoryOrder = ['Hats', 'Tees', 'Polos', 'Sweatshirts'];
+const grouped = categoryOrder
+  .map((category) => ({
+    category,
+    anchor: 'cat-' + category.toLowerCase(),
+    items: catalog.filter((p) => p.category === category),
+  }))
+  .filter((g) => g.items.length !== 0);
 ---
 
 <section class="product-gallery" id="the-drop">
@@ -43,50 +56,67 @@ const catalog = products.map((p) => ({
       opening run.
     </p>
 
-    <ul class="product-grid" role="list">
-      {catalog.map((p) => (
-        <li class="product-card">
-          <div class:list={['product-card__media', p.isPair && 'product-card__media--pair']}>
-            {p.views.map((v) => (
-              <figure class="product-shot">
-                <img
-                  src={v.image}
-                  alt={v.alt}
-                  loading="lazy"
-                  decoding="async"
-                  width="982"
-                  height="1276"
-                />
-                {p.isPair && <figcaption>{v.label}</figcaption>}
-              </figure>
-            ))}
-          </div>
-          <div class="product-card__body">
-            <span class="product-card__category">{p.category}</span>
-            <h3 class="product-card__name">
-              <a href={`/apparel/${p.slug}`}>{p.name}</a>
-            </h3>
-            <p class="product-card__blurb">{p.blurb}</p>
-            <details class="product-card__details">
-              <summary>Details</summary>
-              <p class="product-card__description">{p.description}</p>
-              <dl class="product-specs">
-                {p.specRows.map((s) => (
-                  <div class="product-specs__row" key={s.label}>
-                    <dt>{s.label}</dt>
-                    <dd>{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
-            <a class="product-card__link" href={`/apparel/${p.slug}`}>
-              Full details
-            </a>
-            <span class="card-status">Coming Soon</span>
-          </div>
-        </li>
+    <nav class="product-gallery__jump" aria-label="Jump to a category">
+      {grouped.map((g) => (
+        <a href={'#' + g.anchor}>{g.category}</a>
       ))}
-    </ul>
+    </nav>
+
+    {grouped.map((g) => (
+      <div class="product-group" id={g.anchor}>
+        <div class="product-group__head">
+          <h3 class="product-group__title">{g.category}</h3>
+          <span class="product-group__count">
+            {g.items.length} {g.items.length === 1 ? 'piece' : 'pieces'}
+          </span>
+        </div>
+
+        <ul class="product-grid" role="list">
+          {g.items.map((p) => (
+            <li class="product-card">
+              <div class="product-card__media">
+                {p.views.map((v) => (
+                  <figure class="product-shot">
+                    <img
+                      src={v.image}
+                      alt={v.alt}
+                      loading="lazy"
+                      decoding="async"
+                      width={v.width}
+                      height={v.height}
+                    />
+                    {p.isMulti && <figcaption>{v.label}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+              <div class="product-card__body">
+                <span class="product-card__category">{p.category}</span>
+                <h3 class="product-card__name">
+                  <a href={'/apparel/' + p.slug}>{p.name}</a>
+                </h3>
+                <p class="product-card__blurb">{p.blurb}</p>
+                <details class="product-card__details">
+                  <summary>Details</summary>
+                  <p class="product-card__description">{p.description}</p>
+                  <dl class="product-specs">
+                    {p.specRows.map((s) => (
+                      <div class="product-specs__row" key={s.label}>
+                        <dt>{s.label}</dt>
+                        <dd>{s.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </details>
+                <a class="product-card__link" href={'/apparel/' + p.slug}>
+                  Full details
+                </a>
+                <span class="card-status">Coming Soon</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
 
     <figure class="product-detail">
       <img

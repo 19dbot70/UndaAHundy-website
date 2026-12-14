@@ -50,3 +50,56 @@
 #   for = "/*"
 #   [headers.values]
 #     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+
+# Commit 2: the eight product pages were renamed to the U/99 branded slugs.
+# The old URLs 301 to the new ones so existing links and any staging
+# search equity survive the rename.
+
+[[redirects]]
+  from = "/apparel/all-black-hat"
+  to = "/apparel/u99-all-black-hat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/apparel/black-white-cap"
+  to = "/apparel/u99-black-white-cap"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/apparel/black-tee"
+  to = "/apparel/u99-black-tee"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/apparel/white-tee"
+  to = "/apparel/u99-white-tee"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/apparel/black-polo"
+  to = "/apparel/u99-black-polo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/apparel/grey-polo"
+  to = "/apparel/u99-grey-polo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/apparel/black-sweatshirt"
+  to = "/apparel/u99-black-sweatshirt"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/apparel/white-sweatshirt"
+  to = "/apparel/u99-white-sweatshirt"
+  status = 301
+  force = true

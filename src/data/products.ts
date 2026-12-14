@@ -29,9 +29,13 @@
 // products. That is why a tee card shows two images side by side.
 
 export interface ProductView {
-  /** 'Front' or 'Back' */
+  /** 'Front', 'Back' or 'Angle' */
   label: string;
   image: string;
+  /** Intrinsic pixel width of the source image, so the browser reserves the right box. */
+  width: number;
+  /** Intrinsic pixel height of the source image. */
+  height: number;
   alt: string;
 }
 
@@ -80,8 +84,8 @@ export interface Product {
 
 export const products: Product[] = [
   {
-    name: 'All Black Hat',
-    slug: 'all-black-hat',
+    name: 'U/99 All Black Hat',
+    slug: 'u99-all-black-hat',
     category: 'Hats',
     decoration: 'Embroidered',
     blurb: 'The one you reach for before the first tee.',
@@ -99,19 +103,30 @@ export const products: Product[] = [
     views: [
       {
         label: 'Front',
-        image: '/images/products/6606-all-black-hat.webp',
+        image: '/images/products/u99-all-black-hat-front.webp',
+        width: 574,
+        height: 584,
         alt: 'Unda A Hundy all black retro trucker hat',
       },
       {
         label: 'Back',
-        image: '/images/products/6606-all-black-hat-back.webp',
+        image: '/images/products/u99-all-black-hat-back.webp',
+        width: 573,
+        height: 505,
         alt: 'Unda A Hundy all black retro trucker hat, back view',
+      },
+      {
+        label: 'Angle',
+        image: '/images/products/u99-all-black-hat-angle.webp',
+        width: 982,
+        height: 953,
+        alt: 'Unda A Hundy all black retro trucker hat, three-quarter angle',
       },
     ],
   },
   {
-    name: 'Black & White Cap',
-    slug: 'black-white-cap',
+    name: 'U/99 Black & White Cap',
+    slug: 'u99-black-white-cap',
     category: 'Hats',
     decoration: 'Embroidered',
     blurb: 'Clean contrast. Same quiet confidence.',
@@ -129,19 +144,30 @@ export const products: Product[] = [
     views: [
       {
         label: 'Front',
-        image: '/images/products/6606-black-white-cap.webp',
+        image: '/images/products/u99-bw-cap-front.webp',
+        width: 574,
+        height: 584,
         alt: 'Unda A Hundy black and white retro trucker hat',
       },
       {
         label: 'Back',
-        image: '/images/products/6606-black-white-cap-back.webp',
+        image: '/images/products/u99-bw-cap-back.webp',
+        width: 573,
+        height: 505,
         alt: 'Unda A Hundy black and white retro trucker hat, back view',
+      },
+      {
+        label: 'Angle',
+        image: '/images/products/u99-bw-cap-angle.webp',
+        width: 982,
+        height: 952,
+        alt: 'Unda A Hundy black and white retro trucker hat, three-quarter angle',
       },
     ],
   },
   {
-    name: 'Black Tee',
-    slug: 'black-tee',
+    name: 'U/99 Black Tee',
+    slug: 'u99-black-tee',
     category: 'Tees',
     decoration: 'Printed',
     blurb: 'Built for the walk from the car to the first shot.',
@@ -159,19 +185,23 @@ export const products: Product[] = [
     views: [
       {
         label: 'Front',
-        image: '/images/products/black-tee.webp',
+        image: '/images/products/u99-black-tee-front.webp',
+        width: 982,
+        height: 1139,
         alt: 'Unda A Hundy black tee, front view',
       },
       {
         label: 'Back',
-        image: '/images/products/black-tee-back.webp',
+        image: '/images/products/u99-black-tee-back.webp',
+        width: 982,
+        height: 1139,
         alt: 'Unda A Hundy black tee, back view with the graphic across the shoulders',
       },
     ],
   },
   {
-    name: 'White Tee',
-    slug: 'white-tee',
+    name: 'U/99 White Tee',
+    slug: 'u99-white-tee',
     category: 'Tees',
     decoration: 'Printed',
     blurb: 'Clean white. Clean mark. Nothing extra.',
@@ -189,19 +219,23 @@ export const products: Product[] = [
     views: [
       {
         label: 'Front',
-        image: '/images/products/white-tee-front.webp',
+        image: '/images/products/u99-white-tee-front.webp',
+        width: 982,
+        height: 1126,
         alt: 'Unda A Hundy white tee, front view with the chest logo',
       },
       {
         label: 'Back',
-        image: '/images/products/white-tee-back.webp',
+        image: '/images/products/u99-white-tee-back.webp',
+        width: 982,
+        height: 1138,
         alt: 'Unda A Hundy white tee, back view with the graphic across the shoulders',
       },
     ],
   },
   {
-    name: 'Black Polo',
-    slug: 'black-polo',
+    name: 'U/99 Black Polo',
+    slug: 'u99-black-polo',
     category: 'Polos',
     decoration: 'Embroidered',
     blurb: 'For the range, the course, and the drive home.',
@@ -218,14 +252,16 @@ export const products: Product[] = [
     views: [
       {
         label: 'Front',
-        image: '/images/products/black-polo.webp',
+        image: '/images/products/u99-black-polo.webp',
+        width: 982,
+        height: 1126,
         alt: 'Unda A Hundy black polo shirt',
       },
     ],
   },
   {
-    name: 'Grey Polo',
-    slug: 'grey-polo',
+    name: 'U/99 Grey Polo',
+    slug: 'u99-grey-polo',
     category: 'Polos',
     decoration: 'Embroidered',
     blurb: 'Same cut. Lighter weight. Built for a warm day.',
@@ -242,14 +278,16 @@ export const products: Product[] = [
     views: [
       {
         label: 'Front',
-        image: '/images/products/grey-polo.webp',
+        image: '/images/products/u99-grey-polo.webp',
+        width: 982,
+        height: 1116,
         alt: 'Unda A Hundy grey polo shirt',
       },
     ],
   },
   {
-    name: 'Black Sweatshirt',
-    slug: 'black-sweatshirt',
+    name: 'U/99 Black Sweatshirt',
+    slug: 'u99-black-sweatshirt',
     category: 'Sweatshirts',
     decoration: 'Printed',
     blurb: 'For the 7 AM cold that nobody else shows up for.',
@@ -266,14 +304,16 @@ export const products: Product[] = [
     views: [
       {
         label: 'Front',
-        image: '/images/products/black-sweatshirt.webp',
+        image: '/images/products/u99-black-sweatshirt.webp',
+        width: 982,
+        height: 1134,
         alt: 'Unda A Hundy black sweatshirt',
       },
     ],
   },
   {
-    name: 'White Sweatshirt',
-    slug: 'white-sweatshirt',
+    name: 'U/99 White Sweatshirt',
+    slug: 'u99-white-sweatshirt',
     category: 'Sweatshirts',
     decoration: 'Printed',
     blurb: 'Heavyweight. Off-white. Built to last the season.',
@@ -290,7 +330,9 @@ export const products: Product[] = [
     views: [
       {
         label: 'Front',
-        image: '/images/products/white-sweatshirt.webp',
+        image: '/images/products/u99-white-sweatshirt.webp',
+        width: 982,
+        height: 1137,
         alt: 'Unda A Hundy white sweatshirt',
       },
     ],
