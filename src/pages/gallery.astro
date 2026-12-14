@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SignupForm from '../components/SignupForm.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -161,12 +162,7 @@ const MARK_TEXT = {
             Join the list for first access to the Break 100 Club launch.
           </p>
           <div class="btn-row" style="justify-content: center;">
-            <a
-              class="btn btn--primary"
-              href="mailto:hello@undaahundy.com?subject=Put%20me%20on%20the%20UAH%20list"
-            >
-              Join the list
-            </a>
+            <SignupForm id="signup-gallery" />
             <a class="btn btn--ghost" href="/apparel">See the apparel</a>
           </div>
         </div>

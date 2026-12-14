@@ -26,11 +26,11 @@ const catalog = products.map((p) => ({
   ...p,
   isPair: p.views.length > 1,
   specRows: [
-    { label: 'Blank', value: p.details.blank },
     { label: 'Fabric', value: p.details.fabric },
     ...(p.details.weight ? [{ label: 'Weight', value: p.details.weight }] : []),
     ...(p.details.construction ? [{ label: 'Build', value: p.details.construction }] : []),
     ...(p.details.fit ? [{ label: 'Fit', value: p.details.fit }] : []),
+    ...(p.details.care ? [{ label: 'Care', value: p.details.care }] : []),
   ],
 }));
 ---
@@ -94,8 +94,8 @@ const catalog = products.map((p) => ({
         alt={logoPlacement.alt}
         loading="lazy"
         decoding="async"
-        width="350"
-        height="308"
+        width="307"
+        height="429"
       />
       <figcaption>{logoPlacement.caption}</figcaption>
     </figure>

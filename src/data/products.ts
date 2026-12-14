@@ -36,7 +36,12 @@ export interface ProductView {
 }
 
 export interface ProductDetails {
-  /** The blank the product is printed on. */
+  /**
+   * The blank the product is printed on.
+   *
+   * INTERNAL ONLY - the supplier and model number are never shown to
+   * customers. They describe the garment, not the brand.
+   */
   blank: string;
   /** Fibre content, with percentages. */
   fabric: string;
@@ -46,6 +51,8 @@ export interface ProductDetails {
   construction?: string;
   /** Fit and sizing. */
   fit?: string;
+  /** Care instructions. */
+  care?: string;
 }
 
 export interface Product {
@@ -87,6 +94,7 @@ export const products: Product[] = [
       construction:
         'Structured six-panel with hard buckram front panels, flat Permacurv visor with matching undervisor, breathable mesh back, plastic snap closure.',
       fit: 'Mid-profile with a low-profile embroidery area. One size, adjustable.',
+      care: 'Spot clean with a damp cloth. Do not machine wash, tumble dry, or iron the embroidery.',
     },
     views: [
       {
@@ -116,6 +124,7 @@ export const products: Product[] = [
       construction:
         'Black and white colourway with a white mesh back. Structured six-panel with hard buckram front panels, flat Permacurv visor with matching undervisor, plastic snap closure.',
       fit: 'Mid-profile with a low-profile embroidery area. One size, adjustable.',
+      care: 'Spot clean with a damp cloth. Do not machine wash, tumble dry, or iron the embroidery.',
     },
     views: [
       {
@@ -145,6 +154,7 @@ export const products: Product[] = [
       construction:
         'Garment-dyed and pre-shrunk, with a twill-taped neck and shoulders. OEKO-TEX Standard 100 certified.',
       fit: 'Unisex',
+      care: 'Machine wash cold inside out with like colours. Tumble dry low. Warm iron if needed. Do not bleach.',
     },
     views: [
       {
@@ -174,6 +184,7 @@ export const products: Product[] = [
       construction:
         'Garment-dyed and pre-shrunk, with a twill-taped neck and shoulders. OEKO-TEX Standard 100 certified.',
       fit: 'Unisex',
+      care: 'Machine wash cold inside out with like colours. Tumble dry low. Warm iron if needed. Do not bleach.',
     },
     views: [
       {
@@ -202,6 +213,7 @@ export const products: Product[] = [
       weight: '5.0 oz/yd sq',
       construction: 'Side-seamed, with a ribbed collar and a three-button placket.',
       fit: 'Relaxed, unisex',
+      care: 'Machine wash cold with like colours. Do not bleach. Tumble dry low. Iron inside out if needed.',
     },
     views: [
       {
@@ -225,6 +237,7 @@ export const products: Product[] = [
       weight: '5.0 oz/yd sq',
       construction: 'Side-seamed, with a ribbed collar and a three-button placket.',
       fit: 'Relaxed, unisex',
+      care: 'Machine wash cold with like colours. Do not bleach. Tumble dry low. Iron inside out if needed.',
     },
     views: [
       {
@@ -248,6 +261,7 @@ export const products: Product[] = [
       weight: '8.25 oz',
       construction: 'Three-end fleece with ribbed cuffs and a ribbed waistband.',
       fit: 'Unisex',
+      care: 'Machine wash cold inside out with like colours. Do not bleach. Tumble dry low. Do not iron the print.',
     },
     views: [
       {
@@ -271,6 +285,7 @@ export const products: Product[] = [
       weight: '8.25 oz',
       construction: 'Three-end fleece with ribbed cuffs and a ribbed waistband.',
       fit: 'Unisex',
+      care: 'Machine wash cold inside out with like colours. Do not bleach. Tumble dry low. Do not iron the print.',
     },
     views: [
       {
@@ -291,9 +306,8 @@ export const products: Product[] = [
  * product instead of a picture of the mark. It also showed the mark stitched,
  * while the tee and sweatshirt are printed.
  *
- * `u99-mark.webp` is the same mark cropped tight to the artwork. The crop box
- * was measured, not eyeballed: the only near-white pixels in the source are
- * the mark itself, bounded at 357,681 -> 480,783.
+ * `u99-mark.webp` is now the real brand artwork: the U/99 mark taken from the
+ * founder logo library, trimmed to the artwork and exported to WebP.
  */
 export const logoPlacement = {
   image: '/images/products/u99-mark.webp',

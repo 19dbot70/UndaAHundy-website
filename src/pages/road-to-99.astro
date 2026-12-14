@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoRow from '../components/PhotoRow.astro';
+import WhereIAmToday from '../components/WhereIAmToday.astro';
+import SignupForm from '../components/SignupForm.astro';
 // Road to 99 — the content hub (IA v1: /road-to-99/ = copy + recent videos + blogs + social).
 // Copy source: ../../copy-draft-pages-v1.md section 4.
 // Videos are web-optimized copies of the originals in ../../assets/videos/.
@@ -124,6 +126,8 @@ const topics = [
     </div>
   </section>
 
+  <WhereIAmToday />
+
   <section class="cta-final">
     <div class="container">
       <h2>Get on the list.</h2>
@@ -131,12 +135,7 @@ const topics = [
         First drops, behind-the-scenes content, and the occasional bad-round story.
       </p>
       <div class="btn-row" style="justify-content: center;">
-        <a
-          class="btn btn--primary"
-          href="mailto:hello@undaahundy.com?subject=Put%20me%20on%20the%20UAH%20list"
-        >
-          Join the list
-        </a>
+        <SignupForm id="signup-road" />
         <a class="btn btn--ghost" href="/break-100-club">Break 100 Club</a>
       </div>
     </div>

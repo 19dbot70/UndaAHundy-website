@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SignupForm from '../components/SignupForm.astro';
 import CrewPhoto from '../components/CrewPhoto.astro';
 // Break 100 Club — community pillar (IA v1). Content-light, philosophy-heavy.
 // Copy source: ../../copy-draft-pages-v1.md section 5.
@@ -70,12 +71,7 @@ import CrewPhoto from '../components/CrewPhoto.astro';
         occasional bad-round story.
       </p>
       <div class="btn-row" style="justify-content: center;">
-        <a
-          class="btn btn--primary"
-          href="mailto:hello@undaahundy.com?subject=Put%20me%20on%20the%20UAH%20list"
-        >
-          Get on the list
-        </a>
+        <SignupForm id="signup-b100" />
         <a class="btn btn--ghost" href="/road-to-99">See the Road to 99</a>
       </div>
     </div>

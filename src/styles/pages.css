@@ -282,7 +282,8 @@
 .product-card__name a { color: var(--uah-black); }
 .product-card__name a:hover { color: var(--uah-gold); }
 .product-card__link {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -353,7 +354,7 @@
   margin: 0;
   color: #3A3A3A;
 }
-.product-card__body .card-status { margin-top: 0; display: inline-block; }
+.product-card__body .card-status { margin-top: 12px; display: inline-block; }
 
 .product-detail {
   margin: 44px auto 0;
@@ -451,4 +452,46 @@
     width: 300px;
     max-width: 68vw;
   }
+}
+
+/* Email signup (shared component). Inline, so it sits in a button row. */
+.form.form--inline {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.form--inline .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+.form--inline label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--uah-gray-500);
+}
+.form--inline input[type='email'] {
+  min-width: 230px;
+  padding: 11px 14px;
+  border: 1px solid #D8D8D8;
+  border-radius: var(--uah-radius);
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--uah-black);
+  background: #fff;
+}
+.form--inline input[type='email']:focus {
+  outline: 2px solid var(--uah-gold);
+  outline-offset: 1px;
 }

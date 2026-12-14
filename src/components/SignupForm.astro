@@ -1,0 +1,48 @@
+---
+// Shared email signup.
+//
+// Posts to Netlify Forms, the same pattern the contact form on /contact
+// already uses, so a signup lands in Netlify form inbox instead of
+// opening the visitor mail app.
+//
+// The id prop keeps the label/input pairing unique, because a page can
+// carry more than one form.
+const { id = 'signup' } = Astro.props;
+---
+<form
+  class="form form--inline"
+  name="signup"
+  method="POST"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  action="/?signup=true"
+>
+  <input type="hidden" name="form-name" value="signup" />
+
+  <p style="display:none;">
+    <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+  </p>
+
+  <div class="form-field">
+    <label for={id}>Email</label>
+    <input
+      id={id}
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      placeholder="you@yourdomain.com"
+    />
+  </div>
+
+  <button type="submit" class="btn btn--primary">Join the list</button>
+</form>
+<script is:inline>
+  // Netlify processes the signup and redirects back with ?signup=true.
+  if (new URLSearchParams(window.location.search).has('signup')) {
+    document.querySelectorAll('.form--inline').forEach((el) => {
+      el.outerHTML =
+        '<p class="form-success"><strong>You're on the list.</strong> We'll email you when the first drop lands.</p>';
+    });
+  }
+</script>

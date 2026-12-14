@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/product-detail.css';
 import { products, logoPlacement, type Product } from '../../data/products';
+import SignupForm from '../../components/SignupForm.astro';
 
 // One static page per product.
 //
@@ -22,11 +23,11 @@ interface Props {
 const { product } = Astro.props;
 
 const specRows = [
-  { label: 'Blank', value: product.details.blank },
   { label: 'Fabric', value: product.details.fabric },
   ...(product.details.weight ? [{ label: 'Weight', value: product.details.weight }] : []),
   ...(product.details.construction ? [{ label: 'Build', value: product.details.construction }] : []),
   ...(product.details.fit ? [{ label: 'Fit', value: product.details.fit }] : []),
+  ...(product.details.care ? [{ label: 'Care', value: product.details.care }] : []),
   { label: 'Decoration', value: product.decoration },
 ];
 
@@ -43,22 +44,22 @@ const showMark = product.category !== 'Hats';
 
 <BaseLayout
   title={`${product.name} — Unda A Hundy`}
-  description={`${product.blurb} ${product.details.blank}, ${product.details.fabric}. Part of the Unda A Hundy first drop.`}
+  description={`${product.blurb} ${product.details.fabric}. Part of the Unda A Hundy first drop.`}
 >
   <section class="pdp">
     <div class="container">
       <nav class="pdp__crumbs" aria-label="Breadcrumb">
         <a href="/apparel">Apparel</a>
         <span aria-hidden="true">/</span>
-        <span>${product.category}</span>
+        <span>{product.category}</span>
         <span aria-hidden="true">/</span>
-        <span class="pdp__crumb-current">${product.name}</span>
+        <span class="pdp__crumb-current">{product.name}</span>
       </nav>
 
       <div class="pdp__head">
-        <span class="pdp__category">${product.category}</span>
-        <h1 class="pdp__title">${product.name}</h1>
-        <p class="pdp__blurb">${product.blurb}</p>
+        <span class="pdp__category">{product.category}</span>
+        <h1 class="pdp__title">{product.name}</h1>
+        <p class="pdp__blurb">{product.blurb}</p>
         <div class="pdp__status-row">
           <span class="pdp__status">Coming Soon</span>
           <span class="pdp__status-note">Sizes, pricing, and launch dates land with the drop.</span>
@@ -107,20 +108,15 @@ const showMark = product.category !== 'Hats';
                 alt={logoPlacement.alt}
                 loading="lazy"
                 decoding="async"
-                width="350"
-                height="308"
+                width="307"
+                height="429"
               />
               <figcaption>{logoPlacement.caption}</figcaption>
             </figure>
           )}
 
           <div class="btn-row">
-            <a
-              class="btn btn--primary"
-              href="mailto:hello@undaahundy.com?subject=Put%20me%20on%20the%20UAH%20list"
-            >
-              Get on the list
-            </a>
+            <SignupForm id="signup-pdp-1" />
             <a class="btn btn--ghost" href="/apparel">See all apparel</a>
           </div>
         </div>
@@ -162,12 +158,7 @@ const showMark = product.category !== 'Hats';
         behind-the-scenes content from the Road to 99.
       </p>
       <div class="btn-row" style="justify-content: center;">
-        <a
-          class="btn btn--primary"
-          href="mailto:hello@undaahundy.com?subject=Put%20me%20on%20the%20UAH%20list"
-        >
-          Join the list
-        </a>
+        <SignupForm id="signup-pdp-2" />
         <a class="btn btn--ghost" href="/apparel">Back to apparel</a>
       </div>
     </div>

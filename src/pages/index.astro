@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WhereIAmToday from '../components/WhereIAmToday.astro';
+import SignupForm from '../components/SignupForm.astro';
 import BrandLockup from '../components/BrandLockup.astro';
 import PhotoRow from '../components/PhotoRow.astro';
 
@@ -44,7 +44,6 @@ const featured = [
     </div>
   </section>
 
-  <WhereIAmToday />
 
   <section class="mission">
     <div class="container">
@@ -182,13 +181,11 @@ const featured = [
         content, and the occasional bad-round story.
       </p>
       <div id="notify" class="btn-row" style="justify-content: center;">
-        <a class="btn btn--primary" href="mailto:hello@undaahundy.com?subject=Put%20me%20on%20the%20UAH%20list">
-          Email hello@undaahundy.com
-        </a>
+        <SignupForm id="signup-index" />
         <a class="btn btn--ghost" href="/break-100-club">Join the Break 100 Club</a>
       </div>
       <p style="margin-top: 24px; font-size: 0.9rem; color: var(--uah-gray-500);">
-        Newsletter signup coming with Phase 2. For now, drop us an email and we'll add you by hand.
+        We'll email you when the first drop lands. No spam, and we never share your details.
       </p>
     </div>
   </section>
